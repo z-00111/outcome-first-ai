@@ -49,17 +49,30 @@ Then:
 ## 4. DOI and archiving
 
 - [ ] Connect the repository to Zenodo (or another DOI provider).
-- [ ] Create a release from tag `v2.0.0`; archive it.
+- [ ] Create a release from tag `v2.1.0`; archive it.
 - [ ] Put the DOI in `README.md` and `CITATION.cff`.
 - [ ] Optionally archive the v1.0 ZIP and history bundle as a separate Zenodo record.
+
+### Release artifacts (prepared 2026-11-29)
+
+| Artifact | Path |
+|---|---|
+| Full Git history bundle | `/workspace/outcome-first-ai-v2.1-history.bundle` |
+| Source archive at HEAD | `/workspace/outcome-first-ai-v2.1-source.zip` |
+| SHA-256 manifest | `/workspace/RELEASE_ARTIFACTS.txt` |
+
+Hashes are written to `/workspace/RELEASE_ARTIFACTS.txt` after the final commit, so the manifest
+can describe the exact commit it ships with. The v2.0 artifacts are retained unchanged in
+`/workspace/` for provenance. The v2.1 bundle contains all commits, including the original two.
 
 ## 5. Research visibility (legitimate channels)
 
 Do these only after the repository is public and the licence is confirmed. Follow each venue's
 self-promotion rules; do not mass-post.
 
-- [ ] **arXiv** (`cs.AI` or `cs.LG`): condense `REPORT.md` into a 6–10 page preprint. Keep the
-      negative results and the correction. State clearly that it is not peer reviewed.
+- [ ] **arXiv** (`cs.AI` or `cs.LG`): condense `REPORT.md` plus EVAL-1 into a 6–10 page preprint.
+      Lead with evaluator repair (the strongest continuation result), keep the negative neural
+      result and the correction. State clearly that it is not peer reviewed.
 - [ ] **Papers with Code / Hugging Face Papers**: link the repo and the arXiv entry.
 - [ ] **Alignment Forum / LessWrong**: a technical write-up focused on the mechanistic result
       (per-instance validation vs a bigger space) and the introspection negative result.

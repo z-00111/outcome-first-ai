@@ -6,13 +6,16 @@ abstract: >-
   its hypothesis class, synthesise a replacement, validate it without labels, and improve. It
   reports positive results on a procedural substrate (detection AUC 0.97-0.99; shifted accuracy
   0.113 to 0.738; per-instance selection 0.74 vs 0.16 for a global choice), a negative result
-  for a 0.5B language model, and a correction to one over-stated claim. Results are deterministic
-  and were reproduced byte-for-byte in a second container, but not independently replicated.
+  for a 0.5B language model, and a correction to one over-stated claim. A continuation experiment
+  (EVAL-1) asks whether the system can detect an inadequate evaluator and replace it in a new
+  causal domain; it recovers 81% of the oracle gap (mean TV 0.0817 to 0.0406) with a moderately
+  calibrated self-diagnostic (AUC 0.70-0.77). Results are deterministic and were reproduced
+  byte-for-byte in a second container, but not independently replicated.
 authors:
   - name: "Outcome-First AI research project"
     affiliation: "Independent"
 date-released: "2026-11-29"
-version: "2.0.0"
+version: "2.1.0"
 license: "MIT"
 keywords:
   - outcome-first AI
