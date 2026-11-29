@@ -16,8 +16,9 @@ The mandate asks whether an artificial system can, without step-by-step prescrip
 (i) detect that its understanding is inadequate, (ii) work out what it is missing,
 (iii) build a new method, (iv) validate the method itself, and (v) keep improving.
 
-I reduced this to a measurable form and ran seven experiments. The results are mixed, and
-the most important ones are *not* what I expected going in.
+I reduced this to a measurable form and ran seven procedural experiments (EXP-2–EXP-8) plus a
+neural-subject study (EXP-1). The results are mixed, and the most important ones are *not* what
+I expected going in.
 
 | Claim | Result | Evidence level |
 |---|---|---|
@@ -30,12 +31,20 @@ the most important ones are *not* what I expected going in.
 | The system can *synthesise* the missing method rather than being given it | **0.496** vs 0.738 supplied vs 0.113 baseline: recovers **61 %** of the human-supplied gain | statistically supported, 5 seeds |
 | Failure *diagnosis* is the binding constraint on autonomous method development | synthesis is high-precision/low-coverage; supplied library is high-coverage | replicated |
 | Learned capability survives a restart only if it is carried as **executable code** | code-only **0.708**, notes+code **0.708**, prose notes only **0.133** (≈ default 0.113) | replicated, 120 items |
-| "Information is insufficient" is not a property of the data | items the generator calls ambiguous were answered **correctly 100 %** of the time when the richer space was forced to answer | replicated; refutes my own initial design |
+| "Information is insufficient" is not a property of the data | on **DEV and MID**, items the generator's DSL calls ambiguous were answered **correctly 100 %** of the time when the richer space was forced to answer (seed 31); on **SHIFT** the same measurement is **22.2 %** (28.6 % for seed 31 under the committed metric) | single-seed diagnostic; **corrected — see ERRATA E-001** |
 | A 0.5B LLM shows no usable capability on this substrate | SEQ-DEV 0.325 CI [0.175, 0.475] (chance 0.20) vs 1.00 for six lines of code; RULE accuracy **equals the constant-predictor base rate in all 3 conditions** | statistically supported, n=40 each |
 | A model's internal confidence is uninformative about whether its method is adequate | LLM confidence AUC 0.458 (SEQ) / 0.542 (RULE), self-report 0.502 / 0.504 — vs 0.940 / 0.963 for a structural self-check; on SEQ-SHIFT it claimed adequacy 92.5 % of the time | statistically supported, 5 conditions × 40 items |
 | The selection criterion is not gameable by better-fitting-but-wrong candidates | accuracy flat 0.78 as polynomial degree rises 2 → 8 (negative control) | replicated, 200 items/config |
 | The criterion's power depends on the fit/hold-out split, and **more validation is not better** | horizon 1 → 0.89, 2 → 0.78, 3 → **0.32** | replicated |
 | A principled complexity penalty (MDL) *hurt* | 0.80 (no penalty) → 0.59 (heavy penalty) | replicated |
+
+**Evidence status (final preservation pass, 2026-11-29).** All eight experiments were executed.
+EXP-2 … EXP-8 were re-executed in a fresh container against the final committed code and produced
+**byte-identical** JSON; EXP-1 was executed once and not re-run (it needs model weights). **No
+result has been independently replicated by a third party.** Three documentation errors were found
+and corrected in this pass (`ERRATA.md` E-001, E-002, E-003). The per-claim taxonomy — executed,
+environment-validated, cross-container reproduced, independently replicated, hypothesis — is in
+`EVIDENCE_LEVELS.md`.
 
 Two of my own experiments produced *wrong* conclusions before I caught the errors; both are
 documented in §6 because they are evidence about self-evaluation, not noise to hide.
@@ -211,18 +220,27 @@ space.
 **The failed test.** I first measured "abstains when the generator's DSL says ambiguous" and
 obtained **1.000** — and an AUC of **1.0** — because the abstention rule *is defined by* the
 ambiguity measure. That is a tautology: it cannot fail, so it is not evidence. Replacing it
-with an independent criterion produced the interesting result:
+with an independent criterion produced a **mixed** result:
 
-- On items the generator's DSL labels **ambiguous**, the richer solver, forced to answer,
-  was **correct 100 %** of the time (seed 31, 70 items).
-- 45 % of DSL-ambiguous items were answered confidently by the solver.
+- On the **DEV and MID** groups, items the generator's DSL labels **ambiguous** were answered
+  **correctly 100 %** of the time by the richer solver when forced to answer (seed 31, 70 items
+  per group).
+- On the **SHIFT** group — the group this experiment is about — the same quantity is **22.2 %**
+  (seed 31; the committed post-rewrite metric `acc_on_dsl_ambig_when_forced` reports **28.6 %**,
+  and the five-seed SHIFT mean is **30.7 %**). The "wider space resolves what the DSL calls
+  ambiguous" claim therefore holds on the easier groups and **fails under shift**.
+- Across five seeds, **44.4 %** of DSL-ambiguous SHIFT items were answered confidently by the
+  solver (seed 31: 51.4 %).
 
-Interpretation (and I think this is the most conceptually important finding): **"the
-information is insufficient" is not a property of the data. It is a property of the hypothesis
-space and its prior.** A system that says "I cannot determine this" is making a claim about
-its own representational capacity, not about the world. The same seven labelled examples are
-"ambiguous" to a 12-rule space and "determined" to a 383-hypothesis space — and the wider
-space was right.
+*Corrected 2026-11-29 during final preservation: the original text reported the DEV/MID 100 %
+figure as if it were the SHIFT result. See `ERRATA.md` E-001.*
+
+Interpretation (weaker than I first wrote): **the definition of "ambiguous" is relative to the
+hypothesis space and its prior**, not an intrinsic property of the item. The same seven labelled
+examples are "ambiguous" to a 12-rule DSL and "determined" to a 383-hypothesis space. That much
+is demonstrated. But the stronger claim — that the wider space is *right* wherever the narrow one
+says "ambiguous" — is supported only on DEV/MID; on SHIFT the wider solver was right only
+22–31 % of the time. I therefore record the strong version as a **hypothesis**, not a result.
 
 ### EXP-8 — Can my own evaluator be gamed by over-fitting candidates?
 
@@ -462,12 +480,16 @@ of the data).
 
 ## 8. Resource usage (observable)
 
-- Wall clock for the research run: ~2.5 h. Compute: 4 vCPU, ≤10 GB RSS peak (1.5B fp32),
-  ≤5.5 GB for the 0.5B runs.
+- **Session window: 2026-11-29 07:50:31 → 08:39:52 UTC (≈49 min).** The narrative timestamps in
+  `LOG.md` (07:50 → 10:05) are not wall-clock; see `ERRATA.md` E-002. Compute: 4 vCPU, ≤10 GB RSS
+  peak (1.5B fp32), ≤5.5 GB for the 0.5B runs.
 - Experiments actually executed: EXP-1 (neural subject, 5 conditions × 40 items + 3 format
   ablations), EXP-2, EXP-3 (5 seeds), EXP-4 (incl. 900-item paired test), EXP-5 (5 seeds),
-  EXP-6 (3 subprocess handoffs), EXP-7 (16-point weight grid), EXP-8 (3 sweeps). All re-run
-  after INC-003 was fixed; the numbers in this report are from the post-fix runs.
+  EXP-6 (3 subprocess handoffs), EXP-7 (16-point weight grid), EXP-8 (3 sweeps). EXP-2 and EXP-4
+  were re-run at the time after INC-003 was fixed; EXP-3, EXP-5, EXP-6 and EXP-7 were first
+  produced before the fix and were not re-run then (see `ERRATA.md` E-003). In the final
+  preservation pass, **all seven deterministic experiments were re-executed against the final
+  code in a fresh container and reproduced byte-identical JSON** (`REPRODUCIBILITY.md`).
 - One re-run was necessary for a *resource* reason rather than a code reason: the first EXP-1
   launch made no measurable progress for ~40 min because I had three other 4-thread experiments
   competing for 4 cores. I terminated that process (the only one I killed; verified by `pgrep`

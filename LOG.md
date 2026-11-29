@@ -79,3 +79,31 @@ table, §3, §4 and §8 were reconciled with what was actually executed.
 Decision to stop, explicitly: no remaining experiment within reach discriminates between live
 hypotheses; the next real step (a competent neural subject) needs GPU/paid API approval, and the
 diagnosis bottleneck needs a different substrate. Recorded in REPORT §9.
+
+## Final preservation pass (2026-11-29, 08:51–09:05 UTC) — reconciliation and handover
+
+This entry was added after the research programme closed. It does not change any decision above.
+
+**What was done.**
+- Located the work: the v2.0 repository was still live in the `98b170c5…` sandbox; the v1.0
+  programme was in `db0b06c7…`. Both were archived with full Git history (v2.0: 2 commits,
+  head `4a77df0`; v1.0: 8 commits, head `bd73710`) and restored here.
+- Verified the report against the raw JSON. All summary numbers matched except the EXP-5
+  ambiguity claim (E-001). Two metadata errors were also found (E-002 wall clock, E-003 re-run
+  claim). All three are recorded in `ERRATA.md` and `INCIDENTS.md` (INC-006).
+- Re-executed EXP-2 … EXP-8 in a fresh container against the final code: **all seven JSON files
+  reproduced byte-identically**. EXP-1 was not re-run (needs weights). See
+  `REPRODUCIBILITY.md`.
+- Classified all 116 conversation boxes: 2 research runs, 1 preservation pass, 113 unrelated
+  paired-trivia prompts. See `provenance/CONVERSATION_INDEX.md`.
+- Added the publication/handover package: `README.md`, `EVIDENCE_LEVELS.md`, `ERRATA.md`,
+  `REPRODUCIBILITY.md`, `CITATION.cff`, licence files, `reproduce.sh`, and a publication
+  checklist.
+
+**What was not done.** No new experiments. No raw result was altered. v1.0 was archived, not
+re-executed. No public push was made; that requires the author's decision on destination and
+licence.
+
+**Corrections to earlier entries.** The timestamps in the entries above (08:00 … 10:05) are
+narrative, not wall-clock. Actual session window: 07:50:31–08:39:52 UTC. See E-002.
+

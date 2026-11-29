@@ -1,0 +1,9 @@
+# EXP-2 .. EXP-8 use only the Python standard library (tested on Python 3.13).
+# There are no third-party dependencies for the deterministic experiments.
+#
+# EXP-1 (the neural-subject study) needs extra packages; install them from
+# requirements-exp1.txt:
+#     pip install -r requirements-exp1.txt
+#
+# This file is intentionally empty of packages so that `pip install -r requirements.txt`
+# is a no-op for reviewers who only want to reproduce EXP-2 .. EXP-8.

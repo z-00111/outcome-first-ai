@@ -43,3 +43,24 @@ develop new methods, validate them without labels, and improve. Started from an 
   "on answered" alone is gameable by abstaining.
 - Never delete or overwrite a failed result. Append to `LOG.md` and add an entry to
   `INCIDENTS.md` if it was an error.
+
+## Repository state after the final preservation pass (2026-11-29)
+
+- The two original commits are intact: `b326a73` (spike) and `4a77df0` (EXP-8 + closure).
+  Later work is added on top; history is not rewritten.
+- Read `REPORT.md` first, then `EVIDENCE_LEVELS.md` (what is executed / reproduced / hypothesis),
+  `ERRATA.md` (corrections, including E-001 which downgrades the EXP-5 ambiguity claim), and
+  `REPRODUCIBILITY.md` (exact commands and hashes).
+- `./reproduce.sh` re-runs EXP-2 … EXP-8 in place, compares byte-for-byte, and restores
+  `spike/runs/` on exit. It passed on 2026-11-29.
+- EXP-1 is not reproducible without weights. It is a 0.5B negative baseline, not evidence about
+  capable models.
+- `spike/exp6.py` hard-codes `cwd="/workspace/project"` for its child process. Run the repo at
+  that path, or patch the constant, if reproducing EXP-6 elsewhere.
+- `archive/v1.0-independent-research/` is a **separate** earlier programme (Assignment v1.0,
+  8 commits, own substrate). Do not merge its claims with this repository's claims.
+- Raw conversation transcripts contain credentials and are deliberately not committed. See
+  `provenance/CONVERSATION_INDEX.md` for the conversation IDs.
+- Nothing has been pushed to a public remote. Publication decisions are in
+  `PUBLICATION_CHECKLIST.md`.
+

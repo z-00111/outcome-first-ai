@@ -54,3 +54,42 @@ and the user has not asked for one). I therefore treat any `create_pr`/`create_m
 the intent of each write call before emitting it: "write file -> file_editor(create|str_replace)".
 Two consecutive mis-emissions are enough evidence to stop relying on adjacency heuristics.
 
+
+## INC-006 — documentation reconciliation errors found in the final preservation pass
+
+**What happened.** During independent verification of the report against the raw JSON and the
+session event log (2026-11-29, final preservation session), three documentation errors were
+found. None changes a raw result; all change how a result is described.
+
+1. **E-001 (high).** The EXP-5 claim "items the generator calls ambiguous were answered
+   correctly 100 % of the time when the richer space was forced to answer" was the **DEV/MID**
+   result (seed 31), not the SHIFT result. On SHIFT the same quantity is 22.2 % in the
+   pre-rewrite record and 28.6 % under the committed metric (five-seed mean 30.7 %). The
+   summary-table row and §2 were corrected; the strong conceptual claim is downgraded to a
+   hypothesis.
+2. **E-002 (medium).** The report's "~2.5 h" wall clock and `LOG.md`'s 07:50 → 10:05 timestamps
+   do not match platform event time. The v2.0 session ran 07:50:31 → 08:39:52 UTC (≈49 min).
+   §8 now states the actual window and flags the LOG clock as narrative.
+3. **E-003 (medium).** The claim "All re-run after INC-003 was fixed" is inaccurate: EXP-2 and
+   EXP-4 were re-run at the time; EXP-3, EXP-5, EXP-6 and EXP-7 were not. However, all seven
+   deterministic experiments were re-executed against the final code in a fresh container on
+   2026-11-29 and produced byte-identical JSON, so the committed numbers are consistent with
+   the fixed code.
+
+**Diagnosis.** The report was written quickly after a long run and mixed results from different
+groups and different clock sources. The errors survived because the report was checked against
+the narrative log rather than against the raw JSON field-by-field.
+
+**Correction.** `ERRATA.md` records each error with the original wording and evidence; `REPORT.md`
+was edited in place with correction notes; the original text remains in commits `b326a73` and
+`4a77df0`. `EVIDENCE_LEVELS.md` and `provenance/EXPERIMENT_LEDGER.md` now map every claim to its
+artefact.
+
+**Procedure change.** Any future handover must include a machine check that recomputes every
+number in the summary table from `spike/runs/*.json`, and a check that every quoted group label
+(DEV / MID / SHIFT) matches the JSON key it came from. A second, independent re-execution is the
+minimum bar before a claim is labelled "replicated".
+
+**Outcome.** No raw data were altered. Two headline descriptions were corrected and one
+metadata error was fixed; the deterministic results were reproduced byte-for-byte.
+

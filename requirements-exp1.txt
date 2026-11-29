@@ -1,0 +1,11 @@
+# Dependencies for EXP-1 only (the Qwen2.5-0.5B neural-subject study).
+#
+# CPU-only install, as used in the original sandbox:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install transformers
+#
+# Pinning is deliberately loose: the reported result is qualitative (accuracy at the
+# constant-predictor base rate; confidence and self-report at chance), and exact token
+# probabilities are not guaranteed bit-identical across hardware or library versions.
+torch>=2.0
+transformers>=4.40
