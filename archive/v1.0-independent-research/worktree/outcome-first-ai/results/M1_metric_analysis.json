@@ -1,0 +1,46 @@
+{
+ "1_affine_invariance": {
+  "EDI(Vw=10,Vwo=2)": 0.8,
+  "EDI(Vw=110,Vwo=102)": 0.07272727272727272,
+  "symbolic_difference_is_identically_zero?": false,
+  "difference_formula": "b*(Vw - Vwo)/(Vw*(Vw*a + b))",
+  "invariant_only_when_b_equals_0": true
+ },
+ "2_sign_failure": {
+  "V_with": -5,
+  "V_without": -1,
+  "EDI": 0.8,
+  "true_relation": "without-continuity value is HIGHER; dependency should be negative",
+  "reported": "0.80 (implies high dependency)"
+ },
+ "3_pole": {
+  "EDI_at_Vw_0": "undefined (division by zero)",
+  "limit_Vw_to_0_plus_with_Vwo_pos": "-oo"
+ },
+ "4_non_identifiability": {
+  "fixed_scenario_Vw": 100.0,
+  "EDI_by_semantics": {
+   "S3_rho=0.05": 0.95,
+   "S3_rho=0.2": 0.8,
+   "S3_rho=0.5": 0.5,
+   "S3_rho=0.8": 0.2,
+   "S1_no_successor": 1.0,
+   "S2_full_successor": 0.0
+  },
+  "spread": "0.0 .. 1.0",
+  "note": "S1 makes EDI identically 1 for ANY Vw>0, so EDI carries zero information under S1"
+ },
+ "5_epv_redundancy": {
+  "EPV_formula": "EDI*FPV",
+  "EPV_when_EDI_0": "0",
+  "EPV_when_EDI_1": "FPV",
+  "statement": "EPV is FPV times a factor <=1 in the intended domain: a discounted FPV, not a new quantity"
+ },
+ "6_CD_affine_invariance": {
+  "CD_original": 0.666667,
+  "CD_after_3.7v+11": 0.666667,
+  "CD_after_0.25v-40": 0.666667,
+  "invariant": true,
+  "caveat": "invariance holds, but CD still needs the unobservable U_neg counterfactual"
+ }
+}

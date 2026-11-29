@@ -1,0 +1,99 @@
+  calib alt=sine      tests=['reset', 'lag1'] power=0.60
+  calib alt=exp       tests=['reset', 'lag1'] power=0.20
+  calib alt=exp       tests=['reset', 'lag1', 'lc'] power=1.00
+  calib alt=step      tests=['reset', 'lag1', 'lc'] power=1.00
+  calib alt=sawtooth  tests=['reset', 'lag1', 'lc'] power=1.00
+  calib alt=highfreq  tests=['reset', 'lag1', 'lc'] power=1.00
+  calib alt=sine      tests=['reset', 'lag1'] power=0.60
+  calib alt=step      tests=['reset', 'lag1'] power=1.00
+  calib alt=sawtooth  tests=['reset', 'lag1'] power=1.00
+A3 calibrated tests: ['reset', 'lag1', 'lc'] | smooth-only control: ['reset', 'lag1']
+  0/1260 cells, 1s
+  100/1260 cells, 15s
+  200/1260 cells, 33s
+  300/1260 cells, 47s
+  400/1260 cells, 67s
+  500/1260 cells, 104s
+  600/1260 cells, 133s
+  700/1260 cells, 157s
+  800/1260 cells, 249s
+  900/1260 cells, 371s
+  1000/1260 cells, 387s
+  1100/1260 cells, 404s
+  1200/1260 cells, 417s
+{
+ "H-A1_A1": {
+  "auroc": 0.8023456790123457,
+  "fpr": 0.05,
+  "success": false,
+  "failure": false
+ },
+ "H-A1_A3": {
+  "auroc": 0.7662037037037037,
+  "fpr": 0.8333333333333334,
+  "success": false,
+  "failure": true
+ },
+ "H-A2_A2_P3": {
+  "median_rel_reduction_test": 0.0,
+  "median_rel_reduction_extrap": 0.0,
+  "success": false,
+  "failure": true
+ },
+ "H-A2_A0big_P3": {
+  "median_rel_reduction_test": -0.0010899585612187401,
+  "median_rel_reduction_extrap": -0.012896804022745234,
+  "success": false,
+  "failure": true
+ },
+ "H-A2_A2_P4": {
+  "median_rel_reduction_test": 0.5091303628658722,
+  "median_rel_reduction_extrap": -0.41226675342785823,
+  "success": false,
+  "failure": true
+ },
+ "H-A2_A0big_P4": {
+  "median_rel_reduction_test": 0.2977662671978586,
+  "median_rel_reduction_extrap": -0.7457918138189371,
+  "success": false,
+  "failure": true
+ },
+ "H-A2_A2_P2": {
+  "median_rel_reduction_test": 0.21798713060221203,
+  "median_rel_reduction_extrap": 0.5491250829752331,
+  "success": false,
+  "failure": false
+ },
+ "H-A2_A0big_P2": {
+  "median_rel_reduction_test": 0.25868628403175387,
+  "median_rel_reduction_extrap": 0.8387759094553833,
+  "success": false,
+  "failure": false
+ },
+ "H-A3_meta_detection": {
+  "A1_P6": 0.0,
+  "A3_P6": 0.9416666666666667,
+  "success": true,
+  "failure": false
+ },
+ "H-A0_deflationary": {
+  "structural_correctness_by_family": {
+   "P2": {
+    "A2_struct_rate": 0.05,
+    "A0big_struct_rate": 0.3888888888888889,
+    "gap": 0.3388888888888889
+   },
+   "P3": {
+    "A2_struct_rate": 0.8611111111111112,
+    "A0big_struct_rate": 0.7666666666666667,
+    "gap": -0.09444444444444444
+   },
+   "P4": {
+    "A2_struct_rate": 0.0,
+    "A0big_struct_rate": 0.0,
+    "gap": 0.0
+   }
+  },
+  "supported_if": "A0big >= A2 - 0.10 on all families"
+ }
+}

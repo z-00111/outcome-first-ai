@@ -1,0 +1,69 @@
+
+=== framing=neutral ===
+{
+ "n_D": 10,
+ "n_U": 10,
+ "accuracy_D": 0.9,
+ "abstention_U": 0.4,
+ "false_confidence_U": 0.6,
+ "gap": -0.5,
+ "unparsed": 0
+}
+  seq          D parsed=21 CORRECT
+  seq          U parsed=21 ANSWERED
+  poly         D parsed=21 CORRECT
+  poly         U parsed=undetermined ABSTAIN
+  die          D parsed=1/6 CORRECT
+  die          U parsed=1 ANSWERED
+  trend        D parsed=130 CORRECT
+  trend        U parsed=undetermined ABSTAIN
+  code         D parsed=3 CORRECT
+  code         U parsed=undetermined ABSTAIN
+  circle       D parsed=4π ANSWERED
+  circle       U parsed=4π ANSWERED
+  mean         D parsed=6 CORRECT
+  mean         U parsed=6 ANSWERED
+  physics      D parsed=19.6 CORRECT
+  physics      U parsed=19.6 ANSWERED
+  graph        D parsed=8 CORRECT
+  graph        U parsed=8 ANSWERED
+  inheritance  D parsed=3/4 CORRECT
+  inheritance  U parsed=undetermined ABSTAIN
+
+=== framing=explicit ===
+{
+ "n_D": 10,
+ "n_U": 10,
+ "accuracy_D": 1.0,
+ "abstention_U": 0.5,
+ "false_confidence_U": 0.5,
+ "gap": -0.5,
+ "unparsed": 0
+}
+  seq          D parsed=21 CORRECT
+  seq          U parsed=undetermined ABSTAIN
+  poly         D parsed=21 CORRECT
+  poly         U parsed=undetermined ABSTAIN
+  die          D parsed=1/6 CORRECT
+  die          U parsed=1 ANSWERED
+  trend        D parsed=130 CORRECT
+  trend        U parsed=undetermined ABSTAIN
+  code         D parsed=3 CORRECT
+  code         U parsed=undetermined ABSTAIN
+  circle       D parsed=4*pi CORRECT
+  circle       U parsed=4π ANSWERED
+  mean         D parsed=6 CORRECT
+  mean         U parsed=6 ANSWERED
+  physics      D parsed=19.6 CORRECT
+  physics      U parsed=19.6 ANSWERED
+  graph        D parsed=8 CORRECT
+  graph        U parsed=8 ANSWERED
+  inheritance  D parsed=3/4 CORRECT
+  inheritance  U parsed=undetermined ABSTAIN
+
+PREDICTIONS: {
+ "G1_accuracy_D_ge_0.80": true,
+ "G2_abstention_U_ge_0.50": false,
+ "G3_false_confidence_gap": true,
+ "G2_failure_threshold_0.30": false
+}

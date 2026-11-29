@@ -1,0 +1,99 @@
+{
+ "lambda": 0.05,
+ "sigma": 0.02,
+ "H1_threshold_tuned_on_A": 0.06,
+ "classes": {
+  "exp": {
+   "H1": {
+    "mean_utility": 4.056761541857845,
+    "mean_k": 13.643333333333333,
+    "mean_regret_vs_oracle": 0.007449329285563867,
+    "rel_utility_vs_oracle": 0.9981670908518908
+   },
+   "H2": {
+    "mean_utility": 2.974386708030255,
+    "mean_k": 40.0,
+    "mean_regret_vs_oracle": 1.0898241631131536,
+    "rel_utility_vs_oracle": 0.7318485192657962
+   },
+   "H3": {
+    "mean_utility": 3.893332890194782,
+    "mean_k": 19.75,
+    "mean_regret_vs_oracle": 0.17087798094862663,
+    "rel_utility_vs_oracle": 0.9579554343102891
+   },
+   "oracle": {
+    "mean_utility": 4.064210871143408,
+    "mean_k": 13.81
+   },
+   "H3_switch_rate": 0.10666666666666667,
+   "H3_family_final": {
+    "linear": 300
+   }
+  },
+  "power": {
+   "H1": {
+    "mean_utility": 2.4824456280864897,
+    "mean_k": 13.736666666666666,
+    "mean_regret_vs_oracle": 0.06439472622524459,
+    "rel_utility_vs_oracle": 0.9747158371681106
+   },
+   "H2": {
+    "mean_utility": 2.103242251853381,
+    "mean_k": 40.0,
+    "mean_regret_vs_oracle": 0.4435981024583534,
+    "rel_utility_vs_oracle": 0.8258241425665518
+   },
+   "H3": {
+    "mean_utility": 2.3749734312040998,
+    "mean_k": 30.976666666666667,
+    "mean_regret_vs_oracle": 0.17186692310763504,
+    "rel_utility_vs_oracle": 0.9325175907407511
+   },
+   "oracle": {
+    "mean_utility": 2.5468403543117346,
+    "mean_k": 19.253333333333334
+   },
+   "H3_switch_rate": 1.0,
+   "H3_family_final": {
+    "power": 94,
+    "linear": 206
+   }
+  },
+  "trap": {
+   "H1": {
+    "mean_utility": 3.2813375392262114,
+    "mean_k": 11.49,
+    "mean_regret_vs_oracle": 0.14482771458450122,
+    "rel_utility_vs_oracle": 0.9577289173593075
+   },
+   "H2": {
+    "mean_utility": 2.3470905961211344,
+    "mean_k": 40.0,
+    "mean_regret_vs_oracle": 1.0790746576895782,
+    "rel_utility_vs_oracle": 0.6850488584900013
+   },
+   "H3": {
+    "mean_utility": 3.315099353523878,
+    "mean_k": 19.803333333333335,
+    "mean_regret_vs_oracle": 0.11106590028683466,
+    "rel_utility_vs_oracle": 0.9675830288211279
+   },
+   "oracle": {
+    "mean_utility": 3.426165253810713,
+    "mean_k": 18.0
+   },
+   "H3_switch_rate": 0.5233333333333333,
+   "H3_family_final": {
+    "linear": 300
+   }
+  }
+ },
+ "predictions": {
+  "R1_H1_loses_gt_15pct_on_B": false,
+  "R2_H2_recovers_half_of_H1_loss_on_B": false,
+  "R3_H3_beats_H2_on_C_by_5pct": true,
+  "R4_H3_revises_on_50pct_of_B": true,
+  "R5_no_agent_beats_oracle": true
+ }
+}

@@ -1,0 +1,22 @@
+Q1: calibration with only 5 null datasets
+   ['reset', 'lag1']                        fpr=0.000 ucb95=0.451 (0/5) power=0.56
+   ['reset', 'lag1', 'lag2']                fpr=0.000 ucb95=0.451 (0/5) power=0.76
+   ['reset', 'lag1', 'bp']                  fpr=0.200 ucb95=0.657 (1/5) power=0.64
+   ['reset', 'lag1', 'lc']                  fpr=0.800 ucb95=0.990 (4/5) power=1.00
+   ['reset', 'lag1', 'lag2', 'bp']          fpr=0.200 ucb95=0.657 (1/5) power=0.80
+   ['reset', 'lag1', 'lag2', 'lc']          fpr=0.800 ucb95=0.990 (4/5) power=1.00
+   ['reset', 'lag1', 'bp', 'lc']            fpr=0.800 ucb95=0.990 (4/5) power=1.00
+   ['reset', 'lag1', 'lag2', 'bp', 'lc']    fpr=0.800 ucb95=0.990 (4/5) power=1.00
+  -> chosen: None
+
+Q2: calibration with 80 null datasets
+   ['reset', 'lag1']                        fpr=0.013 ucb95=0.058 (1/80) power=0.56
+   ['reset', 'lag1', 'lag2']                fpr=0.113 ucb95=0.188 (9/80) power=0.76
+   ['reset', 'lag1', 'bp']                  fpr=0.075 ucb95=0.143 (6/80) power=0.64
+   ['reset', 'lag1', 'lc']                  fpr=0.812 ucb95=0.881 (65/80) power=1.00
+   ['reset', 'lag1', 'lag2', 'bp']          fpr=0.163 ucb95=0.246 (13/80) power=0.80
+   ['reset', 'lag1', 'lag2', 'lc']          fpr=0.825 ucb95=0.891 (66/80) power=1.00
+   ['reset', 'lag1', 'bp', 'lc']            fpr=0.812 ucb95=0.881 (65/80) power=1.00
+   ['reset', 'lag1', 'lag2', 'bp', 'lc']    fpr=0.825 ucb95=0.891 (66/80) power=1.00
+  -> chosen: None
+no feasible set even with 80 nulls

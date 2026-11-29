@@ -1,0 +1,76 @@
+{
+ "models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "openhands_Default",
+    "created": 0,
+    "object": "model",
+    "owned_by": "openhands"
+   }
+  ]
+ },
+ "determinism_T0": {
+  "n": 8,
+  "unique_texts": 1,
+  "texts": [
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra"
+  ],
+  "prompt_tokens_constant": true,
+  "prompt_tokens": 16421,
+  "latency_median_s": 1.2393927574157715,
+  "latency_max_s": 2.095381736755371
+ },
+ "determinism_T1": {
+  "n": 8,
+  "unique_texts": 1,
+  "texts": [
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra",
+   "Canberra"
+  ]
+ },
+ "concurrency_6": {
+  "wall_s": 3.05,
+  "errors": 0,
+  "ok": 6,
+  "latencies": [
+   1.85,
+   1.6,
+   2.1,
+   3.05,
+   2.56,
+   1.87
+  ],
+  "sample_replies": [
+   "0",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ]
+ },
+ "truncation": {
+  "finish_reason": "stop",
+  "completion_tokens": 657,
+  "text_len": 890
+ },
+ "prompt_token_scaling": {
+  "base": 16413,
+  "with_10000_char_user_msg": 21413,
+  "delta": 5000
+ }
+}

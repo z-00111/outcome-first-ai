@@ -1,0 +1,58 @@
+Principles of metareasoning
+Do the right thing: studies in limited rationality
+Using anytime algorithms in intelligent systems
+Reasoning under varying and uncertain resource constraints
+Speculations concerning the first ultraintelligent machine
+Godel machines: fully self-referential optimal universal self-improvers
+The basic AI drives
+The superintelligent will: Motivation and instrumental rationality in advanced artificial agents
+Autopoiesis and cognition: the realization of the living
+An introduction to cybernetics
+Every good regulator of a system must be a model of that system
+Early-warning signals for critical transitions
+Methods for detecting early warnings of critical transitions in time series illustrated using simulated ecological data
+Distilling free-form natural laws from experimental data
+AI Feynman: a physics-inspired method for symbolic regression
+Maximum likelihood estimation of misspecified models
+Tests for specification errors in classical linear least-squares regression analysis
+Generalized information matrix tests for detecting model misspecification
+Science and statistics
+The Moral Machine experiment
+Universals and variations in moral decisions made in 42 countries by 70,000 participants
+Aligning AI with shared human values
+Prolegomena to any future artificial moral agent
+The nature, importance, and difficulty of machine ethics
+On the morality of artificial agents
+Curiosity-driven exploration by self-supervised prediction
+Formal theory of creativity, fun, and intrinsic motivation
+VIME: variational information maximizing exploration
+On a measure of the information provided by an experiment
+Bayesian experimental design: a review
+Classes of recursively enumerable sets and their decision problems
+Vingean reflection: reliable reasoning about safer self-improvement
+Tiling agents for self-modifying AI
+Self-modification and mortality in artificial agents
+Self-modification of policy and utility function in rational agents
+Concrete problems in AI safety
+Steps toward robust artificial intelligence
+Evolving reinforcement learning algorithms
+AutoML-Zero: evolving machine learning algorithms from scratch
+Mathematical discoveries from program search with large language models
+Large language models cannot self-correct reasoning yet
+On the self-verification limitations of large language models on reasoning and planning tasks
+The planning abilities of large language models - a critical investigation
+The free-energy principle: a unified brain theory?
+Interoceptive inference, emotion, and the embodied self
+Basic concepts and taxonomy of dependable and secure computing
+Universal artificial intelligence: sequential decisions based on algorithmic probability
+Universal intelligence: a definition of machine intelligence
+On the measure of intelligence
+The Measure of All Minds
+Corrigibility
+Safely interruptible agents
+The off-switch game
+Avoiding side effects in complex environments
+Avoiding side effects by considering the whole episode
+Voyager: an open-ended embodied agent with large language models
+The AI Scientist: towards fully automated open-ended scientific discovery
+Evolution through large models

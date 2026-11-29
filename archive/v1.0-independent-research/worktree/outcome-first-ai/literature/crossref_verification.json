@@ -1,0 +1,426 @@
+[
+ {
+  "query": "Principles of metareasoning",
+  "expected_year": 1991,
+  "expected_venue": "Artificial Intelligence",
+  "found_title": "Principles of metareasoning",
+  "title_similarity": 1.0,
+  "doi": "10.1016/0004-3702(91)90015-c",
+  "found_year": 1991,
+  "found_venue": "Artificial Intelligence",
+  "type": "journal-article",
+  "first_author": "Russell",
+  "verified": true
+ },
+ {
+  "query": "Do the right thing: studies in limited rationality",
+  "expected_year": 1991,
+  "expected_venue": "MIT Press",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Using anytime algorithms in intelligent systems",
+  "expected_year": 1996,
+  "expected_venue": "AI Magazine",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Reasoning under varying and uncertain resource constraints",
+  "expected_year": 1988,
+  "expected_venue": "AAAI",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Speculations concerning the first ultraintelligent machine",
+  "expected_year": 1965,
+  "expected_venue": "Advances in Computers",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Godel machines: fully self-referential optimal universal self-improvers",
+  "expected_year": 2009,
+  "expected_venue": "Artificial General Intelligence",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "The basic AI drives",
+  "expected_year": 2008,
+  "expected_venue": "Artificial General Intelligence",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "The superintelligent will: Motivation and instrumental rationality in advanced artificial agents",
+  "expected_year": 2012,
+  "expected_venue": "Minds and Machines",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Autopoiesis and cognition: the realization of the living",
+  "expected_year": 1980,
+  "expected_venue": "Reidel",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "An introduction to cybernetics",
+  "expected_year": 1956,
+  "expected_venue": "Chapman and Hall",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Every good regulator of a system must be a model of that system",
+  "expected_year": 1970,
+  "expected_venue": "International Journal of Systems Science",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Early-warning signals for critical transitions",
+  "expected_year": 2009,
+  "expected_venue": "Nature",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Methods for detecting early warnings of critical transitions in time series illustrated using simulated ecological data",
+  "expected_year": 2012,
+  "expected_venue": "PLoS ONE",
+  "found_title": "Methods for Detecting Early Warnings of Critical Transitions in Time Series Illustrated Using Simulated Ecological Data",
+  "title_similarity": 1.0,
+  "doi": "10.1371/journal.pone.0041010",
+  "found_year": 2012,
+  "found_venue": "PLoS ONE",
+  "type": "journal-article",
+  "first_author": "Dakos",
+  "verified": true
+ },
+ {
+  "query": "Distilling free-form natural laws from experimental data",
+  "expected_year": 2009,
+  "expected_venue": "Science",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "AI Feynman: a physics-inspired method for symbolic regression",
+  "expected_year": 2020,
+  "expected_venue": "Science Advances",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Maximum likelihood estimation of misspecified models",
+  "expected_year": 1982,
+  "expected_venue": "Econometrica",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Tests for specification errors in classical linear least-squares regression analysis",
+  "expected_year": 1969,
+  "expected_venue": "Journal of the Royal Statistical Society",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Generalized information matrix tests for detecting model misspecification",
+  "expected_year": 2016,
+  "expected_venue": "Econometrics",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Science and statistics",
+  "expected_year": 1976,
+  "expected_venue": "Journal of the American Statistical Association",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "The Moral Machine experiment",
+  "expected_year": 2018,
+  "expected_venue": "Nature",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Universals and variations in moral decisions made in 42 countries by 70,000 participants",
+  "expected_year": 2020,
+  "expected_venue": "Proceedings of the National Academy of Sciences",
+  "found_title": "Universals and variations in moral decisions made in 42 countries by 70,000 participants",
+  "title_similarity": 1.0,
+  "doi": "10.1073/pnas.1911517117",
+  "found_year": 2020,
+  "found_venue": "Proceedings of the National Academy of Sciences",
+  "type": "journal-article",
+  "first_author": "Awad",
+  "verified": true
+ },
+ {
+  "query": "Aligning AI with shared human values",
+  "expected_year": 2021,
+  "expected_venue": "International Conference on Learning Representations",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Prolegomena to any future artificial moral agent",
+  "expected_year": 2000,
+  "expected_venue": "Journal of Experimental and Theoretical Artificial Intelligence",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "The nature, importance, and difficulty of machine ethics",
+  "expected_year": 2006,
+  "expected_venue": "IEEE Intelligent Systems",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "On the morality of artificial agents",
+  "expected_year": 2004,
+  "expected_venue": "Minds and Machines",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Curiosity-driven exploration by self-supervised prediction",
+  "expected_year": 2017,
+  "expected_venue": "International Conference on Machine Learning",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Formal theory of creativity, fun, and intrinsic motivation",
+  "expected_year": 2010,
+  "expected_venue": "IEEE Transactions on Autonomous Mental Development",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "VIME: variational information maximizing exploration",
+  "expected_year": 2016,
+  "expected_venue": "Advances in Neural Information Processing Systems",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "On a measure of the information provided by an experiment",
+  "expected_year": 1956,
+  "expected_venue": "Annals of Mathematical Statistics",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Bayesian experimental design: a review",
+  "expected_year": 1995,
+  "expected_venue": "Statistical Science",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Classes of recursively enumerable sets and their decision problems",
+  "expected_year": 1953,
+  "expected_venue": "Transactions of the American Mathematical Society",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Vingean reflection: reliable reasoning about safer self-improvement",
+  "expected_year": 2015,
+  "expected_venue": "Machine Intelligence Research Institute",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Tiling agents for self-modifying AI",
+  "expected_year": 2013,
+  "expected_venue": "Machine Intelligence Research Institute",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Self-modification and mortality in artificial agents",
+  "expected_year": 2011,
+  "expected_venue": "Artificial General Intelligence",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Self-modification of policy and utility function in rational agents",
+  "expected_year": 2016,
+  "expected_venue": "Artificial General Intelligence",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Concrete problems in AI safety",
+  "expected_year": 2016,
+  "expected_venue": "arXiv",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Steps toward robust artificial intelligence",
+  "expected_year": 2017,
+  "expected_venue": "AI Magazine",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Evolving reinforcement learning algorithms",
+  "expected_year": 2021,
+  "expected_venue": "International Conference on Learning Representations",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "AutoML-Zero: evolving machine learning algorithms from scratch",
+  "expected_year": 2020,
+  "expected_venue": "International Conference on Machine Learning",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Mathematical discoveries from program search with large language models",
+  "expected_year": 2024,
+  "expected_venue": "Nature",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Large language models cannot self-correct reasoning yet",
+  "expected_year": 2024,
+  "expected_venue": "International Conference on Learning Representations",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "On the self-verification limitations of large language models on reasoning and planning tasks",
+  "expected_year": 2024,
+  "expected_venue": "arXiv",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "The planning abilities of large language models - a critical investigation",
+  "expected_year": 2023,
+  "expected_venue": "Advances in Neural Information Processing Systems",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "The free-energy principle: a unified brain theory?",
+  "expected_year": 2010,
+  "expected_venue": "Nature Reviews Neuroscience",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Interoceptive inference, emotion, and the embodied self",
+  "expected_year": 2013,
+  "expected_venue": "Trends in Cognitive Sciences",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Basic concepts and taxonomy of dependable and secure computing",
+  "expected_year": 2004,
+  "expected_venue": "IEEE Transactions on Dependable and Secure Computing",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Universal artificial intelligence: sequential decisions based on algorithmic probability",
+  "expected_year": 2005,
+  "expected_venue": "Springer",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Universal intelligence: a definition of machine intelligence",
+  "expected_year": 2007,
+  "expected_venue": "Minds and Machines",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "On the measure of intelligence",
+  "expected_year": 2019,
+  "expected_venue": "arXiv",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "The Measure of All Minds",
+  "expected_year": 2017,
+  "expected_venue": "Cambridge University Press",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Corrigibility",
+  "expected_year": 2015,
+  "expected_venue": "AAAI Workshop",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Safely interruptible agents",
+  "expected_year": 2016,
+  "expected_venue": "Uncertainty in Artificial Intelligence",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "The off-switch game",
+  "expected_year": 2016,
+  "expected_venue": "arXiv",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Avoiding side effects in complex environments",
+  "expected_year": 2020,
+  "expected_venue": "Advances in Neural Information Processing Systems",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Avoiding side effects by considering the whole episode",
+  "expected_year": 2020,
+  "expected_venue": "International Conference on Machine Learning",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Voyager: an open-ended embodied agent with large language models",
+  "expected_year": 2023,
+  "expected_venue": "arXiv",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "The AI Scientist: towards fully automated open-ended scientific discovery",
+  "expected_year": 2024,
+  "expected_venue": "arXiv",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ },
+ {
+  "query": "Evolution through large models",
+  "expected_year": 2022,
+  "expected_venue": "arXiv",
+  "verified": false,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ }
+]

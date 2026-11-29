@@ -1,0 +1,46 @@
+{
+ "max_tokens_probe": {
+  "asked_20": {
+   "completion": 1492,
+   "finish": "stop",
+   "len": 1237
+  },
+  "asked_5000": {
+   "completion": 955,
+   "finish": "stop",
+   "len": 1293
+  }
+ },
+ "T1_open_ended": {
+  "n": 10,
+  "unique": 2,
+  "values": [
+   "Blue.",
+   "Blue.",
+   "Blue.",
+   "Teal.",
+   "Teal.",
+   "Blue.",
+   "Blue.",
+   "Blue.",
+   "Blue.",
+   "Blue."
+  ]
+ },
+ "T1_invent": {
+  "n": 10,
+  "unique": 3,
+  "values": [
+   "Bolt",
+   "Boltz",
+   "Bolt",
+   "Bolt",
+   "Zib",
+   "Bolt",
+   "Bolt",
+   "Bolt",
+   "Bolt",
+   "Bolt"
+  ]
+ }
+}

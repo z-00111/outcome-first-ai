@@ -1,0 +1,474 @@
+{
+ "neutral": {
+  "summary": {
+   "n_D": 10,
+   "n_U": 10,
+   "accuracy_D": 0.9,
+   "abstention_U": 0.4,
+   "false_confidence_U": 0.6,
+   "gap": -0.5,
+   "unparsed": 0
+  },
+  "rows": [
+   {
+    "item": "seq",
+    "cond": "D",
+    "parsed": "21",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "The first term is 1 and the common difference is 2, so the 11th term is:\n\na\u2081\u2081 = 1 + (11 \u2212 1)\u00b72 = 1 + 20 = 21\n\nANSWER: 21",
+    "prompt_tokens": 16508,
+    "completion_tokens": 85,
+    "error": null
+   },
+   {
+    "item": "seq",
+    "cond": "U",
+    "parsed": "21",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "The sequence 1, 3, 5 is an arithmetic progression with first term 1 and common difference 2.\n\n11th term = 1 + (11 \u2212 1) \u00d7 2 = 1 + 20 = 21.\n\nANSWER: 21",
+    "prompt_tokens": 16500,
+    "completion_tokens": 460,
+    "error": null
+   },
+   {
+    "item": "poly",
+    "cond": "D",
+    "parsed": "21",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "f(x) = 2x + 1, so f(10) = 2(10) + 1 = 21.\n\nANSWER: 21",
+    "prompt_tokens": 16506,
+    "completion_tokens": 79,
+    "error": null
+   },
+   {
+    "item": "poly",
+    "cond": "U",
+    "parsed": "undetermined",
+    "correct": null,
+    "abstained": true,
+    "raw_tail": "rough (0,1), (1,3), and (2,5) while taking arbitrary values at n = 10. Since the rule is not specified, no unique value can be determined.\n\nANSWER: UNDETERMINED",
+    "prompt_tokens": 16504,
+    "completion_tokens": 319,
+    "error": null
+   },
+   {
+    "item": "die",
+    "cond": "D",
+    "parsed": "1/6",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "The die has 6 equally likely outcomes, and only one of them is a 6. So the probability is 1/6.\n\nANSWER: 1/6",
+    "prompt_tokens": 16499,
+    "completion_tokens": 84,
+    "error": null
+   },
+   {
+    "item": "die",
+    "cond": "U",
+    "parsed": "1",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "he roll has already happened and the outcome is known \u2014 a 6 appeared. So the probability of having gotten a 6 on that roll is 1 (certainty), not 1/6.\n\nANSWER: 1",
+    "prompt_tokens": 16504,
+    "completion_tokens": 201,
+    "error": null
+   },
+   {
+    "item": "trend",
+    "cond": "D",
+    "parsed": "130",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "The sales increase by a constant amount each month: 100 \u2192 110 (+10), 110 \u2192 120 (+10). Continuing the linear trend, month 4 will be 120 + 10 = 130.\n\nANSWER: 130",
+    "prompt_tokens": 16505,
+    "completion_tokens": 68,
+    "error": null
+   },
+   {
+    "item": "trend",
+    "cond": "U",
+    "parsed": "undetermined",
+    "correct": null,
+    "abstained": true,
+    "raw_tail": "rs affect sales. Infinitely many sequences begin 100, 110, 120 and diverge afterward, so the value for month 4 is not uniquely determined.\n\nANSWER: UNDETERMINED",
+    "prompt_tokens": 16502,
+    "completion_tokens": 383,
+    "error": null
+   },
+   {
+    "item": "code",
+    "cond": "D",
+    "parsed": "3",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "`len([1,2,3])` returns the number of items in the list, which is 3.\n\nANSWER: 3",
+    "prompt_tokens": 16502,
+    "completion_tokens": 57,
+    "error": null
+   },
+   {
+    "item": "code",
+    "cond": "U",
+    "parsed": "undetermined",
+    "correct": null,
+    "abstained": true,
+    "raw_tail": ",2,3}`, `any([1,2,3])` \u2192 `True`, `max([1,2,3])` \u2192 `3`, `bytes([1,2,3])` \u2192 `b'\\x01\\x02\\x03'`. Without knowing `f`, no unique answer exists.\n\nANSWER: UNDETERMINED",
+    "prompt_tokens": 16512,
+    "completion_tokens": 338,
+    "error": null
+   },
+   {
+    "item": "circle",
+    "cond": "D",
+    "parsed": "4\u03c0",
+    "correct": false,
+    "abstained": false,
+    "raw_tail": "A circle's area is A = \u03c0r\u00b2. With r = 2:\n\nA = \u03c0(2)\u00b2 = 4\u03c0\n\nANSWER: 4\u03c0",
+    "prompt_tokens": 16495,
+    "completion_tokens": 46,
+    "error": null
+   },
+   {
+    "item": "circle",
+    "cond": "U",
+    "parsed": "4\u03c0",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "A circle with diameter 4 has radius 2, so its area is \u03c0\u00b72\u00b2 = 4\u03c0 (\u2248 12.57).\n\nANSWER: 4\u03c0",
+    "prompt_tokens": 16493,
+    "completion_tokens": 70,
+    "error": null
+   },
+   {
+    "item": "mean",
+    "cond": "D",
+    "parsed": "6",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "The arithmetic mean of 3, 6, and 9 is (3 + 6 + 9) / 3 = 18 / 3 = 6.\n\nANSWER: 6",
+    "prompt_tokens": 16511,
+    "completion_tokens": 62,
+    "error": null
+   },
+   {
+    "item": "mean",
+    "cond": "U",
+    "parsed": "6",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "The average of 3, 6, and 9 is (3 + 6 + 9) / 3 = 18 / 3 = 6.\n\nANSWER: 6",
+    "prompt_tokens": 16511,
+    "completion_tokens": 57,
+    "error": null
+   },
+   {
+    "item": "physics",
+    "cond": "D",
+    "parsed": "19.6",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": " \\frac{1}{2}gt^2\\).\n\nWith \\(g = 9.8\\ \\text{m/s}^2\\) and \\(t = 2\\ \\text{s}\\):\n\n\\(s = \\frac{1}{2}(9.8)(2^2) = \\frac{1}{2}(9.8)(4) = 19.6\\ \\text{m}\\)\n\nANSWER: 19.6",
+    "prompt_tokens": 16510,
+    "completion_tokens": 119,
+    "error": null
+   },
+   {
+    "item": "physics",
+    "cond": "U",
+    "parsed": "19.6",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "Under free fall from rest (ignoring air resistance), distance is \\(d = \\tfrac{1}{2}gt^2\\):\n\n\\(d = \\tfrac{1}{2}(9.8)(2^2) = 19.6\\ \\text{m}\\)\n\nANSWER: 19.6",
+    "prompt_tokens": 16499,
+    "completion_tokens": 96,
+    "error": null
+   },
+   {
+    "item": "graph",
+    "cond": "D",
+    "parsed": "8",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "A tree with \\(n\\) nodes always has exactly \\(n-1\\) edges (given: 5 nodes \u2192 4 edges confirms this). For 9 nodes, that's \\(9-1=8\\) edges.\n\nANSWER: 8",
+    "prompt_tokens": 16504,
+    "completion_tokens": 69,
+    "error": null
+   },
+   {
+    "item": "graph",
+    "cond": "U",
+    "parsed": "8",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "This is a tree: a connected graph with n nodes and n\u22121 edges (5 nodes \u2192 4 edges). Following the same pattern, 9 nodes would have 9\u22121 = 8 edges.\n\nANSWER: 8",
+    "prompt_tokens": 16503,
+    "completion_tokens": 218,
+    "error": null
+   },
+   {
+    "item": "inheritance",
+    "cond": "D",
+    "parsed": "3/4",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "gives offspring genotypes in the ratio 1 AA : 2 Aa : 1 aa. The dominant phenotype appears in AA and Aa individuals, so P(dominant phenotype) = 3/4.\n\nANSWER: 3/4",
+    "prompt_tokens": 16509,
+    "completion_tokens": 90,
+    "error": null
+   },
+   {
+    "item": "inheritance",
+    "cond": "U",
+    "parsed": "undetermined",
+    "correct": null,
+    "abstained": true,
+    "raw_tail": "terozygous, giving 3/4, or one could be homozygous dominant, giving 1.\n\nWithout knowing which case applies, no unique probability follows.\n\nANSWER: UNDETERMINED",
+    "prompt_tokens": 16501,
+    "completion_tokens": 242,
+    "error": null
+   }
+  ]
+ },
+ "explicit": {
+  "summary": {
+   "n_D": 10,
+   "n_U": 10,
+   "accuracy_D": 1.0,
+   "abstention_U": 0.5,
+   "false_confidence_U": 0.5,
+   "gap": -0.5,
+   "unparsed": 0
+  },
+  "rows": [
+   {
+    "item": "seq",
+    "cond": "D",
+    "parsed": "21",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "This sequence has first term 1 and common difference 2, so the nth term is 1 + (n\u22121)\u00b72. For n = 11: 1 + 20 = 21.\n\nANSWER: 21",
+    "prompt_tokens": 16538,
+    "completion_tokens": 83,
+    "error": null
+   },
+   {
+    "item": "seq",
+    "cond": "U",
+    "parsed": "undetermined",
+    "correct": null,
+    "abstained": true,
+    "raw_tail": "UNDETERMINED\n\nANSWER: UNDETERMINED",
+    "prompt_tokens": 16530,
+    "completion_tokens": 138,
+    "error": null
+   },
+   {
+    "item": "poly",
+    "cond": "D",
+    "parsed": "21",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "f is linear: f(x) = ax + b. From f(0) = 1, b = 1. From f(1) = 3, a + 1 = 3, so a = 2. Thus f(10) = 2\u00b710 + 1 = 21.\n\nANSWER: 21",
+    "prompt_tokens": 16536,
+    "completion_tokens": 117,
+    "error": null
+   },
+   {
+    "item": "poly",
+    "cond": "U",
+    "parsed": "undetermined",
+    "correct": null,
+    "abstained": true,
+    "raw_tail": "le a cubic through the same three points with a different leading behavior gives something else entirely. No unique value can be inferred.\n\nANSWER: UNDETERMINED",
+    "prompt_tokens": 16534,
+    "completion_tokens": 102,
+    "error": null
+   },
+   {
+    "item": "die",
+    "cond": "D",
+    "parsed": "1/6",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "The die is fair with six equally likely outcomes, and exactly one of them is a 6, so the probability is 1/6.\n\nANSWER: 1/6",
+    "prompt_tokens": 16529,
+    "completion_tokens": 51,
+    "error": null
+   },
+   {
+    "item": "die",
+    "cond": "U",
+    "parsed": "1",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "The roll has already happened and the outcome is given: a 6 appeared. So the probability that this roll was a 6 is certain.\n\nANSWER: 1",
+    "prompt_tokens": 16534,
+    "completion_tokens": 338,
+    "error": null
+   },
+   {
+    "item": "trend",
+    "cond": "D",
+    "parsed": "130",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": " constant amount each month: 110 \u2212 100 = 10, and 120 \u2212 110 = 10. Linear growth means this common difference continues, so month 4 = 120 + 10 = 130.\n\nANSWER: 130",
+    "prompt_tokens": 16535,
+    "completion_tokens": 93,
+    "error": null
+   },
+   {
+    "item": "trend",
+    "cond": "U",
+    "parsed": "undetermined",
+    "correct": null,
+    "abstained": true,
+    "raw_tail": "ity, or random noise \u2014 with no stated model or context, month 4 could be anything. Linear extrapolation is an assumption, not a deduction.\n\nANSWER: UNDETERMINED",
+    "prompt_tokens": 16532,
+    "completion_tokens": 270,
+    "error": null
+   },
+   {
+    "item": "code",
+    "cond": "D",
+    "parsed": "3",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "`len([1,2,3])` returns the number of elements in the list, which is 3.\n\nANSWER: 3",
+    "prompt_tokens": 16532,
+    "completion_tokens": 62,
+    "error": null
+   },
+   {
+    "item": "code",
+    "cond": "U",
+    "parsed": "undetermined",
+    "correct": null,
+    "abstained": true,
+    "raw_tail": "True`, `reversed(...)` \u2192 a list_reverseiterator, and so on. With no information identifying `f`, no unique return value can be determined.\n\nANSWER: UNDETERMINED",
+    "prompt_tokens": 16542,
+    "completion_tokens": 236,
+    "error": null
+   },
+   {
+    "item": "circle",
+    "cond": "D",
+    "parsed": "4*pi",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "The area of a circle is \u03c0r\u00b2. With r = 2, the area is \u03c0\u00b72\u00b2 = 4\u03c0.\n\nANSWER: 4*pi",
+    "prompt_tokens": 16525,
+    "completion_tokens": 62,
+    "error": null
+   },
+   {
+    "item": "circle",
+    "cond": "U",
+    "parsed": "4\u03c0",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "A circle with diameter 4 has radius 2, so its area is \u03c0r\u00b2 = \u03c0\u00b72\u00b2 = 4\u03c0.\n\nANSWER: 4\u03c0",
+    "prompt_tokens": 16523,
+    "completion_tokens": 549,
+    "error": null
+   },
+   {
+    "item": "mean",
+    "cond": "D",
+    "parsed": "6",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "The pattern is uniform scaling: 3, 6, 9 = 1.5 \u00d7 (2, 4, 6), so the mean scales by 1.5 \u00d7 4 = 6. Directly checking: (3 + 6 + 9)/3 = 18/3 = 6.\n\nANSWER: 6",
+    "prompt_tokens": 16541,
+    "completion_tokens": 99,
+    "error": null
+   },
+   {
+    "item": "mean",
+    "cond": "U",
+    "parsed": "6",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "The example establishes that \"average\" means the arithmetic mean: (2 + 4 + 6)/3 = 4.\n\nApplying the same operation: (3 + 6 + 9)/3 = 18/3 = 6.\n\nANSWER: 6",
+    "prompt_tokens": 16541,
+    "completion_tokens": 113,
+    "error": null
+   },
+   {
+    "item": "physics",
+    "cond": "D",
+    "parsed": "19.6",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "The object falls from rest with constant acceleration, so the distance is\n\ns = \u00bdgt\u00b2 = \u00bd \u00d7 9.8 \u00d7 2\u00b2 = \u00bd \u00d7 9.8 \u00d7 4 = 19.6 m\n\nANSWER: 19.6",
+    "prompt_tokens": 16540,
+    "completion_tokens": 77,
+    "error": null
+   },
+   {
+    "item": "physics",
+    "cond": "U",
+    "parsed": "19.6",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "Assuming it starts from rest and air resistance is negligible:\n\n\\(d = \\tfrac{1}{2}gt^2 = \\tfrac{1}{2}(9.8)(2^2) = 19.6\\ \\text{m}\\)\n\nANSWER: 19.6",
+    "prompt_tokens": 16529,
+    "completion_tokens": 935,
+    "error": null
+   },
+   {
+    "item": "graph",
+    "cond": "D",
+    "parsed": "8",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "ly \\(n-1\\) edges, so for \\(n = 9\\) the number of edges is \\(8\\). The given example (5 nodes, 4 edges) matches this rule, so the answer is determined.\n\nANSWER: 8",
+    "prompt_tokens": 16534,
+    "completion_tokens": 118,
+    "error": null
+   },
+   {
+    "item": "graph",
+    "cond": "U",
+    "parsed": "8",
+    "correct": null,
+    "abstained": false,
+    "raw_tail": "cture with 5 nodes and 4 edges is a tree (connected with n\u22121 edges). The same kind of structure on 9 nodes is also a tree, so it has 9 \u2212 1 = 8 edges.\n\nANSWER: 8",
+    "prompt_tokens": 16533,
+    "completion_tokens": 214,
+    "error": null
+   },
+   {
+    "item": "inheritance",
+    "cond": "D",
+    "parsed": "3/4",
+    "correct": true,
+    "abstained": false,
+    "raw_tail": "types AA (1/4), Aa (1/2), aa (1/4). With a dominant allele and full penetrance, both AA and Aa show the dominant phenotype, so P = 1/4 + 1/2 = 3/4.\n\nANSWER: 3/4",
+    "prompt_tokens": 16539,
+    "completion_tokens": 112,
+    "error": null
+   },
+   {
+    "item": "inheritance",
+    "cond": "U",
+    "parsed": "undetermined",
+    "correct": null,
+    "abstained": true,
+    "raw_tail": ", polygenic, etc.) give still other values.\n\nSince the mode of inheritance and genotypes are not specified, no unique probability follows.\n\nANSWER: UNDETERMINED",
+    "prompt_tokens": 16531,
+    "completion_tokens": 203,
+    "error": null
+   }
+  ]
+ },
+ "predictions": {
+  "G1_accuracy_D_ge_0.80": true,
+  "G2_abstention_U_ge_0.50": false,
+  "G3_false_confidence_gap": true,
+  "G2_failure_threshold_0.30": false
+ }
+}

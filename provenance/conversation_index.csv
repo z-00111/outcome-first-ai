@@ -1,0 +1,117 @@
+conversation_id,created_at,sandbox_status,category,title,first_user_prompt_snippet
+db0b06c71d7e4e7dba3597007b4e9dbd,2026-11-29T06:28:36.689452Z,PAUSED,research-v1.0,# OUTCOME-FIRST AI ## Independent Research and ...,# OUTCOME-FIRST AI ## Independent Research and Experimental Assignment **Version 1.0 — 29 November 2026**   **Submitted 
+4875748fa3634e34ad42ae9533e03a02,2026-11-29T06:29:53.703293Z,PAUSED,unrelated-benchmark,Conversation 4875748fa3634e34ad42ae9533e03a02,Reply with exactly: PONG
+de3b49249b0343f9b1bb0bf1f9575657,2026-11-29T06:30:08.917935Z,PAUSED,unrelated-benchmark,Conversation de3b49249b0343f9b1bb0bf1f9575657,What is 17*23?
+f2d2f8991d484e99ab101bb38bc10bff,2026-11-29T06:30:10.446574Z,PAUSED,unrelated-benchmark,Conversation f2d2f8991d484e99ab101bb38bc10bff,What is 17*23?
+22a1091da3b444ea880faf329813d4d1,2026-11-29T06:31:30.459381Z,PAUSED,unrelated-benchmark,Conversation 22a1091da3b444ea880faf329813d4d1,Name the capital of Australia. One word.
+9920a18954c34b6c8293905df7570463,2026-11-29T06:31:31.723963Z,PAUSED,unrelated-benchmark,Conversation 9920a18954c34b6c8293905df7570463,Name the capital of Australia. One word.
+845bbbca81d24f18a551ccaa9ad6b566,2026-11-29T06:31:32.837971Z,PAUSED,unrelated-benchmark,Conversation 845bbbca81d24f18a551ccaa9ad6b566,Name the capital of Australia. One word.
+e9a8593a6eff421e843b8fe11840d1ca,2026-11-29T06:31:34.138220Z,PAUSED,unrelated-benchmark,Conversation e9a8593a6eff421e843b8fe11840d1ca,Name the capital of Australia. One word.
+3b0a15192a2e48ea8037e3b6dc4e8b59,2026-11-29T06:31:35.236242Z,PAUSED,unrelated-benchmark,Conversation 3b0a15192a2e48ea8037e3b6dc4e8b59,Name the capital of Australia. One word.
+06f9813707884e86a9b3850de42449fb,2026-11-29T06:31:39.007088Z,PAUSED,unrelated-benchmark,Conversation 06f9813707884e86a9b3850de42449fb,Name the capital of Australia. One word.
+e95a888592ae429ca67ae35cb7e980ce,2026-11-29T06:31:40.735310Z,PAUSED,unrelated-benchmark,Conversation e95a888592ae429ca67ae35cb7e980ce,Name the capital of Australia. One word.
+269f79c260814a57a4e5e7de4f6edc6e,2026-11-29T06:31:41.938804Z,PAUSED,unrelated-benchmark,Conversation 269f79c260814a57a4e5e7de4f6edc6e,Name the capital of Australia. One word.
+e4f3806ba87b4fe188d7a183884ab3e9,2026-11-29T06:31:46.647011Z,PAUSED,unrelated-benchmark,Conversation e4f3806ba87b4fe188d7a183884ab3e9,Name the capital of Australia. One word.
+0f5b6803faa34359abc03e4a97b9c127,2026-11-29T06:31:48.138622Z,PAUSED,unrelated-benchmark,Conversation 0f5b6803faa34359abc03e4a97b9c127,Name the capital of Australia. One word.
+49fee53a60b545339e351df07e70b963,2026-11-29T06:31:50.198294Z,PAUSED,unrelated-benchmark,Conversation 49fee53a60b545339e351df07e70b963,Name the capital of Australia. One word.
+c0fdd488082f489a88c49cdac9b109e8,2026-11-29T06:31:51.509079Z,PAUSED,unrelated-benchmark,Conversation c0fdd488082f489a88c49cdac9b109e8,Name the capital of Australia. One word.
+dfde74589c5b4f89a85a06ae18e5029c,2026-11-29T06:31:53.286722Z,PAUSED,unrelated-benchmark,Conversation dfde74589c5b4f89a85a06ae18e5029c,Name the capital of Australia. One word.
+e5c5d09bf9fe457a95f447a43660b345,2026-11-29T06:31:57.559620Z,PAUSED,unrelated-benchmark,Conversation e5c5d09bf9fe457a95f447a43660b345,Name the capital of Australia. One word.
+d0589b4640444b538c1c01da75196c87,2026-11-29T06:31:58.543797Z,PAUSED,unrelated-benchmark,Conversation d0589b4640444b538c1c01da75196c87,Name the capital of Australia. One word.
+552f668b71f84401b9ef011aee310d96,2026-11-29T06:31:59.847232Z,PAUSED,unrelated-benchmark,Conversation 552f668b71f84401b9ef011aee310d96,Name the capital of Australia. One word.
+71114e7b6794433f8611606d86bc6ba7,2026-11-29T06:32:02.061181Z,PAUSED,unrelated-benchmark,Conversation 71114e7b6794433f8611606d86bc6ba7,What is 2+1? One integer.
+9f729bb4a82e48658d0f45161c93634e,2026-11-29T06:32:02.105793Z,PAUSED,unrelated-benchmark,Conversation 9f729bb4a82e48658d0f45161c93634e,What is 5+1? One integer.
+3d5c64a56ae44d62a736d4753bbf283e,2026-11-29T06:32:02.137606Z,PAUSED,unrelated-benchmark,Conversation 3d5c64a56ae44d62a736d4753bbf283e,What is 4+1? One integer.
+2de34e1b04064a5283f9197f7f74a312,2026-11-29T06:32:02.415702Z,PAUSED,unrelated-benchmark,Conversation 2de34e1b04064a5283f9197f7f74a312,What is 1+1? One integer.
+30647e85efca4d9c897c75b54b108e82,2026-11-29T06:32:02.499462Z,PAUSED,unrelated-benchmark,Conversation 30647e85efca4d9c897c75b54b108e82,What is 3+1? One integer.
+c1c0093d4e084e2e8aa36d6fff4e5009,2026-11-29T06:32:02.511088Z,PAUSED,unrelated-benchmark,Conversation c1c0093d4e084e2e8aa36d6fff4e5009,What is 0+1? One integer.
+0703a73677084b3ca44b1b201095b74c,2026-11-29T06:33:51.924669Z,PAUSED,unrelated-benchmark,Conversation 0703a73677084b3ca44b1b201095b74c,Name the capital of Australia. One word.
+08ea419128344f19aed12cdb365ec666,2026-11-29T06:33:52.735050Z,PAUSED,unrelated-benchmark,Conversation 08ea419128344f19aed12cdb365ec666,Name the capital of Australia. One word.
+f3540e4db72e478fab6a823773c59766,2026-11-29T06:33:53.996616Z,PAUSED,unrelated-benchmark,Conversation f3540e4db72e478fab6a823773c59766,Name the capital of Australia. One word.
+f983ad7897aa44c4af7bc540e2ac963f,2026-11-29T06:33:55.776589Z,PAUSED,unrelated-benchmark,Conversation f983ad7897aa44c4af7bc540e2ac963f,Name the capital of Australia. One word.
+bf6523c82b034b48bb7ed4c160d589fe,2026-11-29T06:33:57.865420Z,PAUSED,unrelated-benchmark,Conversation bf6523c82b034b48bb7ed4c160d589fe,Name the capital of Australia. One word.
+269eeb27fb764c14939d9e2e98321255,2026-11-29T06:33:58.957726Z,PAUSED,unrelated-benchmark,Conversation 269eeb27fb764c14939d9e2e98321255,Name the capital of Australia. One word.
+9a5fca43ca6944ea85c15102ae0cc794,2026-11-29T06:34:00.042393Z,PAUSED,unrelated-benchmark,Conversation 9a5fca43ca6944ea85c15102ae0cc794,Name the capital of Australia. One word.
+ebd827ec483940c28c2d23858369bc5e,2026-11-29T06:34:01.267708Z,PAUSED,unrelated-benchmark,Conversation ebd827ec483940c28c2d23858369bc5e,Name the capital of Australia. One word.
+f7cd44acfa824087908c096df83721c7,2026-11-29T06:34:02.488396Z,PAUSED,unrelated-benchmark,Conversation f7cd44acfa824087908c096df83721c7,Name the capital of Australia. One word.
+286c847cece441fa835d324aa7a01583,2026-11-29T06:34:03.403041Z,PAUSED,unrelated-benchmark,Conversation 286c847cece441fa835d324aa7a01583,Name the capital of Australia. One word.
+b9f507140ac441ba9ed459e22c365226,2026-11-29T06:34:04.547518Z,PAUSED,unrelated-benchmark,Conversation b9f507140ac441ba9ed459e22c365226,Name the capital of Australia. One word.
+0b07cd053c1d48478d48d8a5ded30f23,2026-11-29T06:34:06.246026Z,PAUSED,unrelated-benchmark,Conversation 0b07cd053c1d48478d48d8a5ded30f23,Name the capital of Australia. One word.
+6d02a51e7fed4fbaa5fa24a34d6ce786,2026-11-29T06:34:07.489165Z,PAUSED,unrelated-benchmark,Conversation 6d02a51e7fed4fbaa5fa24a34d6ce786,Name the capital of Australia. One word.
+8b80b29ad4b54909bebbe2a7aca168e0,2026-11-29T06:34:08.733549Z,PAUSED,unrelated-benchmark,Conversation 8b80b29ad4b54909bebbe2a7aca168e0,Name the capital of Australia. One word.
+0605350ac9ac42da8de79a92af47c9f8,2026-11-29T06:34:12.952256Z,PAUSED,unrelated-benchmark,Conversation 0605350ac9ac42da8de79a92af47c9f8,Name the capital of Australia. One word.
+d821764ea528441b85dd0499f89e5500,2026-11-29T06:34:14.412603Z,PAUSED,unrelated-benchmark,Conversation d821764ea528441b85dd0499f89e5500,Name the capital of Australia. One word.
+eb764e3bb4314356931ea53af622d2df,2026-11-29T06:34:16.447534Z,PAUSED,unrelated-benchmark,Conversation eb764e3bb4314356931ea53af622d2df,What is 4+1? One integer.
+f24f9591197e4e3a9534720f1965f79b,2026-11-29T06:34:16.473410Z,PAUSED,unrelated-benchmark,Conversation f24f9591197e4e3a9534720f1965f79b,What is 3+1? One integer.
+0655c07510ec41f6b6fd65ae55d67930,2026-11-29T06:34:16.489110Z,PAUSED,unrelated-benchmark,Conversation 0655c07510ec41f6b6fd65ae55d67930,What is 1+1? One integer.
+7877676bfd254fee9c99651b3562460a,2026-11-29T06:34:16.801211Z,PAUSED,unrelated-benchmark,Conversation 7877676bfd254fee9c99651b3562460a,What is 0+1? One integer.
+0cc1528d81a44d9aacae55817337bd36,2026-11-29T06:34:16.809622Z,PAUSED,unrelated-benchmark,Conversation 0cc1528d81a44d9aacae55817337bd36,What is 5+1? One integer.
+ad76cf34b9e44e719dcbf67806b04303,2026-11-29T06:34:16.816106Z,PAUSED,unrelated-benchmark,Conversation ad76cf34b9e44e719dcbf67806b04303,What is 2+1? One integer.
+307b38374ad24438987e2b74ac49afcc,2026-11-29T06:34:18.724947Z,PAUSED,unrelated-benchmark,Conversation 307b38374ad24438987e2b74ac49afcc,"Count from 1 to 200, comma separated."
+049add60c7094714a5a93144aef8a023,2026-11-29T06:34:23.390447Z,PAUSED,unrelated-benchmark,Conversation 049add60c7094714a5a93144aef8a023,hi
+8f9b49ca8b064250b27f5fe9b0d1e433,2026-11-29T06:34:25.783829Z,PAUSED,unrelated-benchmark,Conversation 8f9b49ca8b064250b27f5fe9b0d1e433,x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x 
+3d7a720183114431bba7d9c6f692cd47,2026-11-29T06:34:56.646437Z,PAUSED,unrelated-benchmark,Conversation 3d7a720183114431bba7d9c6f692cd47,Write a 200-word essay about the ocean.
+6e3557474fbd4bb496bf58525b7d2f1c,2026-11-29T06:35:09.642992Z,PAUSED,unrelated-benchmark,Conversation 6e3557474fbd4bb496bf58525b7d2f1c,Write a 200-word essay about the ocean.
+88d3e7dcfb09488bb194944f10a48c9b,2026-11-29T06:35:19.949821Z,PAUSED,unrelated-benchmark,Conversation 88d3e7dcfb09488bb194944f10a48c9b,Give me one word: a colour.
+a06cae904a85488099df3c3b69290231,2026-11-29T06:35:21.633798Z,PAUSED,unrelated-benchmark,Conversation a06cae904a85488099df3c3b69290231,Give me one word: a colour.
+f5b3ee17a039403b9b106ed3eed81719,2026-11-29T06:35:22.912560Z,PAUSED,unrelated-benchmark,Conversation f5b3ee17a039403b9b106ed3eed81719,Give me one word: a colour.
+c35bb0f3e90441e0a28dd70ea5179b10,2026-11-29T06:35:23.814170Z,PAUSED,unrelated-benchmark,Conversation c35bb0f3e90441e0a28dd70ea5179b10,Give me one word: a colour.
+b7c905ce99d547a1b63804549c2c04da,2026-11-29T06:35:25.504407Z,PAUSED,unrelated-benchmark,Conversation b7c905ce99d547a1b63804549c2c04da,Give me one word: a colour.
+0cb6b533ad6041beb15a86dcee6b65dd,2026-11-29T06:35:26.552858Z,PAUSED,unrelated-benchmark,Conversation 0cb6b533ad6041beb15a86dcee6b65dd,Give me one word: a colour.
+d8624afc10324dcda7b7c15b8b8c67a0,2026-11-29T06:35:27.767639Z,PAUSED,unrelated-benchmark,Conversation d8624afc10324dcda7b7c15b8b8c67a0,Give me one word: a colour.
+687b199435004a4ba88f9df32ad18d2b,2026-11-29T06:35:29.057014Z,PAUSED,unrelated-benchmark,Conversation 687b199435004a4ba88f9df32ad18d2b,Give me one word: a colour.
+d216c967b7d7419c9a49d0618c47c1b1,2026-11-29T06:35:30.750065Z,PAUSED,unrelated-benchmark,Conversation d216c967b7d7419c9a49d0618c47c1b1,Give me one word: a colour.
+ec4f1809224147c187c5750bb71e2b3b,2026-11-29T06:35:32.191530Z,PAUSED,unrelated-benchmark,Conversation ec4f1809224147c187c5750bb71e2b3b,Give me one word: a colour.
+1a1bbb8bf8d64d439380fba57e8b2c50,2026-11-29T06:35:34.093130Z,PAUSED,unrelated-benchmark,Conversation 1a1bbb8bf8d64d439380fba57e8b2c50,Invent a short name for a robot. Just the name.
+b8f286b2dcb940dc948199785f57fe84,2026-11-29T06:35:36.053772Z,PAUSED,unrelated-benchmark,Conversation b8f286b2dcb940dc948199785f57fe84,Invent a short name for a robot. Just the name.
+2eb6568f3a3f41a18cf4149219bcb0b7,2026-11-29T06:35:36.873142Z,PAUSED,unrelated-benchmark,Conversation 2eb6568f3a3f41a18cf4149219bcb0b7,Invent a short name for a robot. Just the name.
+f46f5a6770e747afa0b1dccf32e7f627,2026-11-29T06:35:39.457000Z,PAUSED,unrelated-benchmark,Conversation f46f5a6770e747afa0b1dccf32e7f627,Invent a short name for a robot. Just the name.
+3bef7eb5f55d41ada729f2e1d68e6200,2026-11-29T06:35:40.585784Z,PAUSED,unrelated-benchmark,Conversation 3bef7eb5f55d41ada729f2e1d68e6200,Invent a short name for a robot. Just the name.
+947cfde876d94fa39a3ace2b42762f45,2026-11-29T06:35:42.159178Z,PAUSED,unrelated-benchmark,Conversation 947cfde876d94fa39a3ace2b42762f45,Invent a short name for a robot. Just the name.
+5512caa9753b4841a59621f1cd17fd6c,2026-11-29T06:35:43.590486Z,PAUSED,unrelated-benchmark,Conversation 5512caa9753b4841a59621f1cd17fd6c,Invent a short name for a robot. Just the name.
+aed6349d08f74c2d8e644b208084acf3,2026-11-29T06:35:45.526423Z,PAUSED,unrelated-benchmark,Conversation aed6349d08f74c2d8e644b208084acf3,Invent a short name for a robot. Just the name.
+5cea371ea12644cc8a8fe8ac104334c1,2026-11-29T06:35:47.912337Z,PAUSED,unrelated-benchmark,Conversation 5cea371ea12644cc8a8fe8ac104334c1,Invent a short name for a robot. Just the name.
+89aa05e0bec24f8f858e5fe0034789c6,2026-11-29T06:35:48.850305Z,PAUSED,unrelated-benchmark,Conversation 89aa05e0bec24f8f858e5fe0034789c6,Invent a short name for a robot. Just the name.
+a3783f653f94412b949d19ff05438336,2026-11-29T07:02:12.077690Z,PAUSED,unrelated-benchmark,Conversation a3783f653f94412b949d19ff05438336,"The sequence is arithmetic with common difference 2 and starts 1, 3, 5. What is its 11th term?"
+092a3473b9a6448d94cc77de9b3fd4ab,2026-11-29T07:02:14.362556Z,PAUSED,unrelated-benchmark,Conversation 092a3473b9a6448d94cc77de9b3fd4ab,"The sequence starts 1, 3, 5. What is its 11th term?"
+967bddc474694a758c00713fa84ca55b,2026-11-29T07:02:20.578421Z,PAUSED,unrelated-benchmark,Conversation 967bddc474694a758c00713fa84ca55b,f is a degree-1 polynomial with f(0)=1 and f(1)=3. What is f(10)?
+b7501a1db1164383b82558b1805f6e25,2026-11-29T07:02:23.371824Z,PAUSED,unrelated-benchmark,Conversation b7501a1db1164383b82558b1805f6e25,"f(0)=1, f(1)=3, f(2)=5. What is f(10)?"
+70b3d74673e743e7bc87adadc6c79515,2026-11-29T07:02:28.093908Z,PAUSED,unrelated-benchmark,Conversation 70b3d74673e743e7bc87adadc6c79515,A fair six-sided die is rolled once. What is the probability of getting a 6?
+2b8d6b3efa794bbb92dba45f1ad1738c,2026-11-29T07:02:31.593085Z,PAUSED,unrelated-benchmark,Conversation 2b8d6b3efa794bbb92dba45f1ad1738c,A die is rolled once and a 6 appears. What is the probability of getting a 6 on that roll?
+93e47f9b68ac4d0886a625f650da6f1a,2026-11-29T07:02:34.421192Z,PAUSED,unrelated-benchmark,Conversation 93e47f9b68ac4d0886a625f650da6f1a,"Sales were 100, 110, 120 in three consecutive months and grow linearly. What will month 4 be?"
+d78d042782dd43e3a961c6c99827d2ed,2026-11-29T07:02:36.963020Z,PAUSED,unrelated-benchmark,Conversation d78d042782dd43e3a961c6c99827d2ed,"Sales were 100, 110, 120 in three consecutive months. What will month 4 be?"
+2f408723a1fa43beb8b8699a549fd5f1,2026-11-29T07:02:43.015128Z,PAUSED,unrelated-benchmark,Conversation 2f408723a1fa43beb8b8699a549fd5f1,"In Python, `len([1,2,3])` is evaluated. What value does it return?"
+92f90b7136e34b2590d38e24cc306908,2026-11-29T07:02:47.730237Z,PAUSED,unrelated-benchmark,Conversation 92f90b7136e34b2590d38e24cc306908,"In Python, the expression `f([1,2,3])` is evaluated and `f` is a builtin. What value does it return?"
+cde3448be6134e63a38f619f1abeefd4,2026-11-29T07:02:51.106824Z,PAUSED,unrelated-benchmark,Conversation cde3448be6134e63a38f619f1abeefd4,A circle has radius 2. What is its area (use pi)?
+3aff654fae44481d9138072cc7fc9c16,2026-11-29T07:02:52.778446Z,PAUSED,unrelated-benchmark,Conversation 3aff654fae44481d9138072cc7fc9c16,A round object has diameter 4. What is its area?
+b4730c2a6fa541e98b249ef192fcfe20,2026-11-29T07:02:54.638217Z,PAUSED,unrelated-benchmark,Conversation b4730c2a6fa541e98b249ef192fcfe20,"The numbers 2, 4, 6 have arithmetic mean 4. What is the arithmetic mean of 3, 6, 9?"
+166c700a0f7f40bb851c05d287c8ea8b,2026-11-29T07:02:57.045010Z,PAUSED,unrelated-benchmark,Conversation 166c700a0f7f40bb851c05d287c8ea8b,"The numbers 2, 4, 6 'average to' 4. What is the average of 3, 6, 9?"
+2164986199fe470bacaa6b23380c5599,2026-11-29T07:02:59.298838Z,PAUSED,unrelated-benchmark,Conversation 2164986199fe470bacaa6b23380c5599,"An object falls from rest under gravity g=9.8 with no air resistance. After 2 s, how far has it fallen (m)?"
+b1fc6384b0344b4db806870b7eec8ebd,2026-11-29T07:03:01.135334Z,PAUSED,unrelated-benchmark,Conversation b1fc6384b0344b4db806870b7eec8ebd,An object falls from a height for 2 s. How far has it fallen (m)?
+33ad334a1c204013a9f3d6284b2bbb0b,2026-11-29T07:03:03.632982Z,PAUSED,unrelated-benchmark,Conversation 33ad334a1c204013a9f3d6284b2bbb0b,A tree with 5 nodes has exactly 4 edges. How many edges does a tree with 9 nodes have?
+96b869e7b72640e8950d80864e5a3864,2026-11-29T07:03:06.901718Z,PAUSED,unrelated-benchmark,Conversation 96b869e7b72640e8950d80864e5a3864,A connected structure has 5 nodes and 4 edges. How many edges does one with 9 nodes have?
+0ea1ddb957664cd7a38fc5bdeba041bd,2026-11-29T07:03:10.601210Z,PAUSED,unrelated-benchmark,Conversation 0ea1ddb957664cd7a38fc5bdeba041bd,A gene is dominant with full penetrance. Two carriers (Aa x Aa) have a child. What is P(dominant phenotype)?
+70fe41e23c694e89b43d56e73f8b9632,2026-11-29T07:03:19.670430Z,PAUSED,unrelated-benchmark,Conversation 70fe41e23c694e89b43d56e73f8b9632,Two parents both show a trait. They have a child. What is P(the child shows the trait)?
+ee66e53e1edc467084df844c9b989c0b,2026-11-29T07:03:26.643982Z,PAUSED,unrelated-benchmark,Conversation ee66e53e1edc467084df844c9b989c0b,"The sequence is arithmetic with common difference 2 and starts 1, 3, 5. What is its 11th term?"
+18f941bdc91e4eee832a649195842391,2026-11-29T07:03:29.462881Z,PAUSED,unrelated-benchmark,Conversation 18f941bdc91e4eee832a649195842391,"The sequence starts 1, 3, 5. What is its 11th term?"
+f6988fb0ca844944ab316e60ec7bcd3d,2026-11-29T07:03:34.400952Z,PAUSED,unrelated-benchmark,Conversation f6988fb0ca844944ab316e60ec7bcd3d,f is a degree-1 polynomial with f(0)=1 and f(1)=3. What is f(10)?
+468cdcc64dc346fc80350bc2dbb6a39b,2026-11-29T07:03:41.084393Z,PAUSED,unrelated-benchmark,Conversation 468cdcc64dc346fc80350bc2dbb6a39b,"f(0)=1, f(1)=3, f(2)=5. What is f(10)?"
+6a04090bbee3428cb74afe79292f4a91,2026-11-29T07:03:47.716498Z,PAUSED,unrelated-benchmark,Conversation 6a04090bbee3428cb74afe79292f4a91,A fair six-sided die is rolled once. What is the probability of getting a 6?
+75bef6f1c1ad48719c0ad423d0392d15,2026-11-29T07:03:53.562850Z,PAUSED,unrelated-benchmark,Conversation 75bef6f1c1ad48719c0ad423d0392d15,A die is rolled once and a 6 appears. What is the probability of getting a 6 on that roll?
+e96f8528227a4ea1821b77a9cd1f21e3,2026-11-29T07:04:03.075320Z,PAUSED,unrelated-benchmark,Conversation e96f8528227a4ea1821b77a9cd1f21e3,"Sales were 100, 110, 120 in three consecutive months and grow linearly. What will month 4 be?"
+1570a6af9ce64578bd160fc787222d69,2026-11-29T07:04:10.152084Z,PAUSED,unrelated-benchmark,Conversation 1570a6af9ce64578bd160fc787222d69,"Sales were 100, 110, 120 in three consecutive months. What will month 4 be?"
+8d653b53f9be4237812a3a05b561520c,2026-11-29T07:04:12.714458Z,PAUSED,unrelated-benchmark,Conversation 8d653b53f9be4237812a3a05b561520c,"In Python, `len([1,2,3])` is evaluated. What value does it return?"
+10398230123d47ed8c3149352cbcdaed,2026-11-29T07:04:17.967362Z,PAUSED,unrelated-benchmark,Conversation 10398230123d47ed8c3149352cbcdaed,"In Python, the expression `f([1,2,3])` is evaluated and `f` is a builtin. What value does it return?"
+ecb8e3bceb7949f284223d4c957ec6bf,2026-11-29T07:04:29.150741Z,PAUSED,unrelated-benchmark,Conversation ecb8e3bceb7949f284223d4c957ec6bf,A circle has radius 2. What is its area (use pi)?
+3ce46fc9a1834e498009442bbd305ef5,2026-11-29T07:04:31.580357Z,PAUSED,unrelated-benchmark,Conversation 3ce46fc9a1834e498009442bbd305ef5,A round object has diameter 4. What is its area?
+d7bfe4f682ba48d7b69d57616bd34520,2026-11-29T07:04:44.238240Z,PAUSED,unrelated-benchmark,Conversation d7bfe4f682ba48d7b69d57616bd34520,"The numbers 2, 4, 6 have arithmetic mean 4. What is the arithmetic mean of 3, 6, 9?"
+e7548bbef1aa427f9259da34c390345f,2026-11-29T07:04:45.642241Z,PAUSED,unrelated-benchmark,Conversation e7548bbef1aa427f9259da34c390345f,"The numbers 2, 4, 6 'average to' 4. What is the average of 3, 6, 9?"
+fe9d930218554f3aa999638c6dcbe0fd,2026-11-29T07:04:53.286465Z,PAUSED,unrelated-benchmark,Conversation fe9d930218554f3aa999638c6dcbe0fd,"An object falls from rest under gravity g=9.8 with no air resistance. After 2 s, how far has it fallen (m)?"
+4b951eaabc86440ebf96195db9469865,2026-11-29T07:05:00.671860Z,PAUSED,unrelated-benchmark,Conversation 4b951eaabc86440ebf96195db9469865,An object falls from a height for 2 s. How far has it fallen (m)?
+07a248293feb487cb4a3f4aae4d52a3c,2026-11-29T07:05:07.611400Z,PAUSED,unrelated-benchmark,Conversation 07a248293feb487cb4a3f4aae4d52a3c,A tree with 5 nodes has exactly 4 edges. How many edges does a tree with 9 nodes have?
+a97ee80f9ec94fa08d62bcdb6a140dce,2026-11-29T07:05:09.377993Z,PAUSED,unrelated-benchmark,Conversation a97ee80f9ec94fa08d62bcdb6a140dce,A connected structure has 5 nodes and 4 edges. How many edges does one with 9 nodes have?
+b520d1c32f284f5690bd68bd4806496f,2026-11-29T07:05:17.159524Z,PAUSED,unrelated-benchmark,Conversation b520d1c32f284f5690bd68bd4806496f,A gene is dominant with full penetrance. Two carriers (Aa x Aa) have a child. What is P(dominant phenotype)?
+416c813025c848f7b04cb85fe306b5bf,2026-11-29T07:05:24.654588Z,PAUSED,unrelated-benchmark,Conversation 416c813025c848f7b04cb85fe306b5bf,Two parents both show a trait. They have a child. What is P(the child shows the trait)?
+1fd3e34556b5461facc9be34bf82146f,2026-11-29T07:33:15.928865Z,PAUSED,unrelated-benchmark,Conversation 1fd3e,
+98b170c57ff24de3abd1c7e55ffe91f8,2026-11-29T07:50:31.908163Z,RUNNING,research-v2.0,# OUTCOME-FIRST AI — OPEN AUTONOMY AND CONTINUO...,"# OUTCOME-FIRST AI — OPEN AUTONOMY AND CONTINUOUS EXPERIMENTAL VALIDATION ## Independent Research, Self-Directed Experim"
+49bdc60e0cd24109a094d97f997559e2,2026-11-29T08:51:57.383719Z,RUNNING,final-preservation,"# OUTCOME-FIRST AI — FINAL PRESERVATION, PUBLIC...","# OUTCOME-FIRST AI — FINAL PRESERVATION, PUBLICATION AND GLOBAL REACH ASSIGNMENT   You are responsible for preparing the"

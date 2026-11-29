@@ -1,0 +1,25 @@
+Two-criterion calibration (A4):
+   ['reset', 'lag1']                        power=0.56 fpr=0.00
+   ['reset', 'lag1', 'lag2']                power=0.76 fpr=0.00
+   ['reset', 'lag1', 'bp']                  power=0.64 fpr=0.20
+   ['reset', 'lag1', 'lc']                  power=1.00 fpr=0.60
+   ['reset', 'lag1', 'lag2', 'bp']          power=0.80 fpr=0.20
+   ['reset', 'lag1', 'lag2', 'lc']          power=1.00 fpr=0.60
+   ['reset', 'lag1', 'bp', 'lc']            power=1.00 fpr=0.60
+   ['reset', 'lag1', 'lag2', 'bp', 'lc']    power=1.00 fpr=0.60
+
+Chosen: {'tests': ['reset', 'lag1', 'lag2'], 'power': 0.76, 'fpr': 0.0}
+
+A1: {'tests': ['reset', 'lag1'], 'auroc': 0.8023456790123457, 'fpr': 0.05, 'P6_detection': 0.0, 'P3_detection': 0.06666666666666667, 'P2_detection': 0.8, 'P4_detection': 1.0}
+
+A4: {'tests': ['reset', 'lag1', 'lag2'], 'auroc': 0.801003086419753, 'fpr': 0.11666666666666667, 'P6_detection': 1.0, 'P3_detection': 0.125, 'P2_detection': 0.8083333333333333, 'P4_detection': 1.0}
+
+A5: {'tests': ['reset', 'lag1', 'lag2'], 'auroc': 0.9396551724137931, 'fpr': 0.11666666666666667, 'P6_detection': 1.0, 'P3_detection': 0.125, 'P2_detection': 0.8083333333333333, 'P4_detection': 1.0, 'undetermined_rate': 0.5587301587301587, 'undetermined_by_family': {'P0': 0.8777777777777778, 'P1': 0.8777777777777778, 'P2': 0.3388888888888889, 'P3': 0.8611111111111112, 'P4': 0.07777777777777778, 'P5': 0.8777777777777778, 'P6': 0.0}}
+
+PREDICTIONS: {
+ "P1_fpr_le_0.05": true,
+ "P2_P6_ge_0.80": true,
+ "P3_fpr_le_0.10": false,
+ "P4_auroc_ge_A1": false,
+ "P5_A5_uses_undetermined": true
+}
