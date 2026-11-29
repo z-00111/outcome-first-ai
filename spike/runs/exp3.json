@@ -1,0 +1,400 @@
+{
+ "name": "exp3",
+ "results": {
+  "seed11/shift": {
+   "L0": 0.117,
+   "L_self": 0.475,
+   "L_human": 0.746,
+   "poly": 0.113
+  },
+  "seed12/shift": {
+   "L0": 0.129,
+   "L_self": 0.521,
+   "L_human": 0.725,
+   "poly": 0.125
+  },
+  "seed13/shift": {
+   "L0": 0.129,
+   "L_self": 0.492,
+   "L_human": 0.742,
+   "poly": 0.121
+  },
+  "seed14/shift": {
+   "L0": 0.1,
+   "L_self": 0.504,
+   "L_human": 0.742,
+   "poly": 0.1
+  },
+  "seed15/shift": {
+   "L0": 0.113,
+   "L_self": 0.487,
+   "L_human": 0.733,
+   "poly": 0.108
+  },
+  "shift_acc_across_seeds": {
+   "L0": {
+    "mean": 0.118,
+    "sd": 0.011,
+    "vals": [
+     0.117,
+     0.129,
+     0.129,
+     0.1,
+     0.113
+    ]
+   },
+   "L_self": {
+    "mean": 0.496,
+    "sd": 0.016,
+    "vals": [
+     0.475,
+     0.521,
+     0.492,
+     0.504,
+     0.487
+    ]
+   },
+   "L_human": {
+    "mean": 0.738,
+    "sd": 0.008,
+    "vals": [
+     0.746,
+     0.725,
+     0.742,
+     0.742,
+     0.733
+    ]
+   },
+   "poly": {
+    "mean": 0.113,
+    "sd": 0.009,
+    "vals": [
+     0.113,
+     0.125,
+     0.121,
+     0.1,
+     0.108
+    ]
+   }
+  },
+  "detailed_seed11": {
+   "dev": {
+    "L0": {
+     "acc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "coverage": 1.0,
+     "acc_on_answered": 1.0
+    },
+    "L_self": {
+     "acc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "coverage": 1.0,
+     "acc_on_answered": 1.0
+    },
+    "L_human": {
+     "acc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "coverage": 1.0,
+     "acc_on_answered": 1.0
+    },
+    "poly": {
+     "acc": 1.0
+    }
+   },
+   "shift": {
+    "L0": {
+     "acc": 0.117,
+     "ci95": [
+      0.079,
+      0.158
+     ],
+     "coverage": 0.121,
+     "acc_on_answered": 0.897
+    },
+    "L_self": {
+     "acc": 0.475,
+     "ci95": [
+      0.412,
+      0.537
+     ],
+     "coverage": 0.508,
+     "acc_on_answered": 0.902
+    },
+    "L_human": {
+     "acc": 0.746,
+     "ci95": [
+      0.683,
+      0.8
+     ],
+     "coverage": 0.792,
+     "acc_on_answered": 0.942
+    },
+    "poly": {
+     "acc": 0.113
+    }
+   },
+   "diagnosis_accuracy_all": 0.775,
+   "per_rule": {
+    "arith": {
+     "poly": 1.0,
+     "L0": 1.0,
+     "L_self": 1.0,
+     "L_self_cov": 1.0,
+     "L_self_acc_ans": 1.0,
+     "L_human": 1.0,
+     "chosen": [
+      [
+       "affine",
+       40
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "interleaved_affine(p3)",
+        "interleaved_affine(p2)"
+       ],
+       40
+      ]
+     ]
+    },
+    "square": {
+     "poly": 1.0,
+     "L0": 1.0,
+     "L_self": 1.0,
+     "L_self_cov": 1.0,
+     "L_self_acc_ans": 1.0,
+     "L_human": 1.0,
+     "chosen": [
+      [
+       "poly2",
+       40
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "recurrence2",
+        "geometric"
+       ],
+       40
+      ]
+     ]
+    },
+    "arith_neg": {
+     "poly": 1.0,
+     "L0": 1.0,
+     "L_self": 1.0,
+     "L_self_cov": 1.0,
+     "L_self_acc_ans": 1.0,
+     "L_human": 1.0,
+     "chosen": [
+      [
+       "affine",
+       40
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "interleaved_affine(p3)",
+        "interleaved_affine(p2)"
+       ],
+       40
+      ]
+     ]
+    },
+    "affine_sq": {
+     "poly": 1.0,
+     "L0": 1.0,
+     "L_self": 1.0,
+     "L_self_cov": 1.0,
+     "L_self_acc_ans": 1.0,
+     "L_human": 1.0,
+     "chosen": [
+      [
+       "poly2",
+       40
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "recurrence2",
+        "geometric"
+       ],
+       29
+      ]
+     ]
+    },
+    "mod": {
+     "poly": 0.025,
+     "L0": 0.05,
+     "L_self": 0.6,
+     "L_self_cov": 0.675,
+     "L_self_acc_ans": 0.778,
+     "L_human": 0.825,
+     "chosen": [
+      [
+       "modular_affine",
+       20
+      ],
+      [
+       "affine",
+       11
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "piecewise_affine",
+        "modular_affine"
+       ],
+       11
+      ]
+     ]
+    },
+    "piecewise": {
+     "poly": 0.0,
+     "L0": 0.0,
+     "L_self": 0.525,
+     "L_self_cov": 0.525,
+     "L_self_acc_ans": 1.0,
+     "L_human": 0.525,
+     "chosen": [
+      [
+       "piecewise_affine",
+       21
+      ],
+      [
+       "affine",
+       12
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "affine",
+        "interleaved_affine(p2)"
+       ],
+       40
+      ]
+     ]
+    },
+    "digitsum": {
+     "poly": 0.025,
+     "L0": 0.025,
+     "L_self": 0.15,
+     "L_self_cov": 0.275,
+     "L_self_acc_ans": 0.455,
+     "L_human": 0.125,
+     "chosen": [
+      [
+       "affine",
+       23
+      ],
+      [
+       "piecewise_affine",
+       10
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "piecewise_affine",
+        "interleaved_affine(p2)"
+       ],
+       11
+      ]
+     ]
+    },
+    "parity": {
+     "poly": 0.425,
+     "L0": 0.425,
+     "L_self": 0.425,
+     "L_self_cov": 0.425,
+     "L_self_acc_ans": 1.0,
+     "L_human": 1.0,
+     "chosen": [
+      [
+       "affine",
+       40
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "affine",
+        "interleaved_affine(p2)"
+       ],
+       23
+      ]
+     ]
+    },
+    "interleaved": {
+     "poly": 0.0,
+     "L0": 0.0,
+     "L_self": 0.15,
+     "L_self_cov": 0.15,
+     "L_self_acc_ans": 1.0,
+     "L_human": 1.0,
+     "chosen": [
+      [
+       "poly2",
+       20
+      ],
+      [
+       "affine",
+       14
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "piecewise_affine",
+        "modular_affine"
+       ],
+       34
+      ]
+     ]
+    },
+    "rec2": {
+     "poly": 0.2,
+     "L0": 0.2,
+     "L_self": 1.0,
+     "L_self_cov": 1.0,
+     "L_self_acc_ans": 1.0,
+     "L_human": 1.0,
+     "chosen": [
+      [
+       "recurrence2",
+       32
+      ],
+      [
+       "affine",
+       8
+      ]
+     ],
+     "proposed": [
+      [
+       [
+        "recurrence2",
+        "geometric"
+       ],
+       32
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

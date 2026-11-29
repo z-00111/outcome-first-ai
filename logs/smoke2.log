@@ -1,0 +1,6 @@
+nohup: ignoring input
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:51,  5.58it/s]Loading weights:  59%|█████▉    | 172/290 [00:00<00:00, 760.87it/s]Loading weights:  94%|█████████▍| 273/290 [00:00<00:00, 684.87it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 639.88it/s]
+SEQ-DEV: LLM acc=0.25  naive_acc=1.00  (12 items)
+SEQ-SHIFT: LLM acc=0.22  naive_acc=0.11  (18 items)
+RULE-DEV: LLM acc=0.67  stump_acc=1.00 (12 items)
+RULE-MID: LLM acc=0.22  stump_acc=0.56 (9 items)

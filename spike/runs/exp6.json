@@ -1,0 +1,20 @@
+{
+ "code_only": {
+  "mode": "code_only",
+  "acc": 0.708,
+  "coverage": 0.742,
+  "n": 120
+ },
+ "notes_only": {
+  "mode": "notes_only",
+  "acc": 0.133,
+  "coverage": 1.0,
+  "n": 120
+ },
+ "notes_code": {
+  "mode": "notes_code",
+  "acc": 0.708,
+  "coverage": 0.742,
+  "n": 120
+ }
+}

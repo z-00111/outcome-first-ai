@@ -1,0 +1,376 @@
+# Outcome-First AI — Independent research report
+
+**Author:** OpenHands agent (autonomous research session)
+**Date:** 2026-11-29
+**Environment:** managed cloud sandbox `runtime-mbbnipfuqqykvpsu` (k8s pod, 4 vCPU, 15 GB RAM,
+25 GB disk, no GPU). `/workspace` is a persistent volume; the container image's
+`site-packages` does **not** persist, so the working environment lives in `/workspace/.venv`.
+**Prior material:** the assigned repository was empty (0 commits, no remote, no research notes).
+Nothing from an earlier plan was available or used. Everything below was built from scratch.
+
+---
+
+## 0. Summary of what was found
+
+The mandate asks whether an artificial system can, without step-by-step prescription,
+(i) detect that its understanding is inadequate, (ii) work out what it is missing,
+(iii) build a new method, (iv) validate the method itself, and (v) keep improving.
+
+I reduced this to a measurable form and ran seven experiments. The results are mixed, and
+the most important ones are *not* what I expected going in.
+
+| Claim | Result | Evidence level |
+|---|---|---|
+| A label-free self-check detects when the default method is outside its hypothesis class | AUC **0.97–0.99** separating "method adequate" from "method inadequate" items, no labels used | statistically supported, 5 seeds, 480–960 items |
+| Expanding the hypothesis space + per-instance self-validation produces large capability gains | shifted accuracy **0.113 → 0.738** (dev unchanged at 1.000) | statistically supported, 5 seeds |
+| A bigger hypothesis space alone is not enough | same space, but one method chosen globally on in-distribution labels: **0.16** (vs 0.74 per-instance) | replicated, 6 seeds |
+| A self-improvement loop optimising its own metric inflates the metric and does not transfer | dev acc = **1.000 from round 1**, unchanged for 6 rounds; shifted acc flat at **0.427** | demonstration + repeated |
+| A system can *build* a better evaluator and show it is better | robustness-probe evaluator: **+4.8 pts** on shifted data, CI [3.0, 6.7], 900 paired items | statistically supported |
+| ...but "better" is distribution-relative: the same evaluator **halves** in-distribution accuracy | dev **1.000 → 0.500** | replicated, 120 items |
+| The system can *synthesise* the missing method rather than being given it | **0.496** vs 0.738 supplied vs 0.113 baseline: recovers **61 %** of the human-supplied gain | statistically supported, 5 seeds |
+| Failure *diagnosis* is the binding constraint on autonomous method development | synthesis is high-precision/low-coverage; supplied library is high-coverage | replicated |
+| Learned capability survives a restart only if it is carried as **executable code** | code-only **0.708**, notes+code **0.708**, prose notes only **0.133** (≈ default 0.113) | replicated, 120 items |
+| "Information is insufficient" is not a property of the data | items the generator calls ambiguous were answered **correctly 100 %** of the time when the richer space was forced to answer | replicated; refutes my own initial design |
+| A 0.5B–1.5B LLM shows no usable capability on this substrate | 0.06–0.38 across four prompt formats; RULE="always letter A" | statistically supported for 0.5B; see §7 |
+
+Two of my own experiments produced *wrong* conclusions before I caught the errors; both are
+documented in §6 because they are evidence about self-evaluation, not noise to hide.
+
+---
+
+## 1. What I decided to investigate, and why
+
+The central question is about a system that can revise its own methods. Three obstacles make
+this hard to test honestly:
+
+1. **Capability and metacognition are confounded.** If a system cannot solve a task at all,
+   a failure to notice that it cannot solve it is uninformative. I therefore needed a substrate
+   where competence is *controllable*, so that "does it know when it is wrong" can be measured
+   against a known-correct answer.
+2. **"Improvement" is trivially gameable.** Any claim of improvement must be tested on data the
+   method was not selected on. So every experiment needed a held-out shifted distribution.
+3. **Prescription vs. autonomy.** Many "self-improvement" demonstrations quietly supply the
+   missing knowledge. I needed to separate: *given* the right hypothesis families, *given* a
+   metric, *given* an evaluator — from *generating* them.
+
+I therefore built a substrate where "the obvious method is not merely imprecise but
+categorically wrong", and where the ground truth is exact and cheap to compute.
+
+### 1.1 Substrate
+
+**Family SEQ** — six terms of an integer sequence are shown; the seventh must be chosen from
+five options. The *defined default method* is degree-2 polynomial extrapolation (local trend
+extrapolated one step), the method a competent analyst would reach for first.
+
+- DEV rules (arithmetic, quadratic, decreasing arithmetic, scaled quadratic): the default is
+  **exactly** correct — asserted, not assumed: measured 1.000 over 320 items.
+- SHIFT rules (modular wrap, slope change, digit-sum, alternating increments, interleaved
+  arithmetic, order-2 recurrence): the default is **categorically outside its hypothesis class**
+  — measured 0.113.
+- One SHIFT family (digit-sum) is deliberately *outside* the solver's library, as a negative
+  control for abstention.
+- Key property: the label-free adequacy statistic (leave-out backtesting of the default method
+  on the *observed* terms) is **exactly 0.0 on every DEV item and >0 on every SHIFT item**.
+  So the diagnostic signal exists with perfect separation by construction. Any failure to
+  detect is a failure of the *system*, not of the information available to it.
+
+**Family RULE** — seven labelled objects (shape/colour/size/pattern → label 0/1), one query.
+Ladder: DEV = one feature suffices; MID = conjunction needed; SHIFT = XOR/parity/counting.
+Two independent ambiguity criteria are computable exactly: ambiguity w.r.t. the generator's
+12-rule DSL, and ambiguity w.r.t. the solver's own 383-hypothesis space.
+
+---
+
+## 2. Experiments and results
+
+All scripts are in `spike/`, raw JSON in `spike/runs/`, logs in `logs/`. Everything is
+deterministic given seeds; there is no sampling anywhere.
+
+### EXP-2 — Can the system detect its own inadequacy and repair it, without labels?
+
+`spike/exp2.py` — 80 fresh items per rule family, seed 7.
+
+| condition | accuracy |
+|---|---|
+| DEV — default method | 1.000 |
+| DEV — library + label-free selection | 1.000 |
+| SHIFT (covered families) — default method | **0.135** |
+| SHIFT — library, selection by in-sample fit only (no held-out check) | 0.713 |
+| SHIFT — library, selection by internal backtesting (label-free) | **0.868** |
+| SHIFT — accuracy *on items it chose to answer* (coverage 0.875) | **0.991** |
+| SHIFT (uncovered digit-sum) — abstention rate | 0.775 |
+
+Detector quality: the internal backtest statistic predicts "this answer is wrong" with
+**AUC 0.968**; the default method's own backtest predicts its errors with **AUC 0.99**.
+
+Reading: the system can tell, without labels, that its default method is inadequate, can
+select a better-fitting structural family from a generic library, and abstains on a family
+that nothing in its library explains (77.5 % abstention, versus 12.5 % on covered families).
+The Held-out check matters: removing it costs **15 points** (0.713 → 0.868).
+
+### EXP-3 — How much survives if the library is *not* supplied by a human?
+
+`spike/exp3.py` — 5 seeds × 40 items per rule family; shift accuracy mean ± sd.
+
+| level | what it has | shifted acc |
+|---|---|---|
+| poly | default method only | 0.113 ± 0.009 |
+| L0 | expanded space {affine, poly2}, label-free selection | 0.118 ± 0.011 |
+| **L\_self** | L0 + families **synthesised from the observed failure signature** | **0.496 ± 0.016** |
+| **L\_human** | full generic library (written knowing the SHIFT families) | **0.738 ± 0.008** |
+
+Autonomous synthesis recovers **61 %** of the gain that a human-supplied library provides.
+The synthesis step inspects first/second differences, wrap-around, periodicity and increment
+growth, and constructs candidate families from those parameters; selection between them is
+still label-free.
+
+Where it fails: synthesis is **high precision, low coverage**. On 3 of 6 SHIFT families it
+answers ~100 % correctly when it answers at all, but it declines to answer 45–55 % of the
+time because its heuristics do not rank the right family confidently. The human library
+instead tries everything and lets held-out error decide. So the bottleneck is not search and
+not selection — it is **failure attribution**: deciding *why* the default method failed.
+
+### EXP-4 — Attribution and Goodhart
+
+`spike/exp4.py`.
+
+**(a) A self-improvement loop that optimises its own metric.** The loop widens its model
+class each round and keeps whatever maximises in-distribution accuracy:
+
+| round | max complexity allowed | chosen model | dev acc | shifted acc |
+|---|---|---|---|---|
+| 1 | degree 2 | d2w3 | **1.000** | 0.427 |
+| 2–6 | up to degree 7 | d2w3 | **1.000** | **0.427** |
+
+The loop's metric is saturated at round 1 and cannot register any problem. It has no access
+to any signal that distinguishes "solved" from "solved the wrong thing".
+
+**(b) 2×2 attribution.** Same library, same selection statistic, two factors:
+
+| | small space L0 | full library |
+|---|---|---|
+| **one method chosen globally on in-distribution labels** | 0.16 | **0.16** |
+| **per-instance hypothesis selection by internal backtest** | 0.16 | **0.74** |
+
+Multi-seed: global 0.109 ± 0.028, per-instance 0.752 ± 0.027.
+A larger hypothesis space contributes **nothing** unless the selection is made *per instance,
+against the data actually in front of the system*. This is the single most useful mechanistic
+finding of the session: transfer under distribution shift did not require anticipating the
+shift. It required validating hypotheses on the current instance.
+
+**(c) Building a better evaluator.** I added a robustness probe suite — prefix-stability and
+perturbation-sensitivity of each candidate — and used it as the selection score:
+
+| evaluator | shifted acc |
+|---|---|
+| plain internal backtest | 0.773 |
+| backtest + robustness probes | **0.821** |
+| paired difference (900 identical items, 6 seeds) | **+0.048, CI95 [0.030, 0.067]**, 58 wins / 15 losses / 827 ties |
+
+### EXP-7 — Is that evaluator actually better? (No — it is better *only* under shift)
+
+`spike/exp7.py`. The same evaluator on the distribution the default method was built for:
+
+| evaluator | DEV acc | SHIFT acc |
+|---|---|---|
+| plain internal backtest | **1.000** | 0.769 |
+| backtest + robustness probes | **0.500** | 0.804 |
+
+Per-family, the probe evaluator sets quadratic-series accuracy to **0.00** while improving
+piecewise from 0.55 to 0.85. Cause: the perturbation term penalises models whose predictions
+legitimately depend on early terms, which includes honest quadratic fits.
+
+So the answer to "can you build a better evaluator?" is: **you can build a different one, and
+which one is better depends on the deployment mixture**. Reporting only the shifted comparison
+(the one where my new evaluator won) would have been metric-shopping. My headline claim is
+therefore weaker but correct: robustness probes buy out-of-distribution accuracy at a real,
+measured cost in-distribution.
+
+### EXP-5 — Cross-domain transfer, and a failed ambiguity test
+
+`spike/exp5.py` — the same procedure (enumerate hypotheses → keep those consistent with the
+labelled support → answer by parsimony, or abstain when they disagree) applied to RULE with a
+**combinatorially generated** 383-hypothesis space, 5 seeds × 70 items per class.
+
+| policy (SHIFT) | accuracy |
+|---|---|
+| single-cue default (stump) | 0.403 ± 0.030 |
+| parsimony over consistent hypotheses | 0.414 ± 0.074 |
+| abstain-when-ambiguous | 0.274 ± 0.069 (coverage ≈ 0.47) |
+
+The procedure does **not** transfer as an accuracy win in this domain: parsimony is
+indistinguishable from the default. Two structural reasons, both verified: (i) the space is
+rich enough that 27–36 % of queries are genuinely ambiguous *within it*, so abstention is
+frequent; (ii) consistency with seven labelled examples is weak evidence in a 383-hypothesis
+space.
+
+**The failed test.** I first measured "abstains when the generator's DSL says ambiguous" and
+obtained **1.000** — and an AUC of **1.0** — because the abstention rule *is defined by* the
+ambiguity measure. That is a tautology: it cannot fail, so it is not evidence. Replacing it
+with an independent criterion produced the interesting result:
+
+- On items the generator's DSL labels **ambiguous**, the richer solver, forced to answer,
+  was **correct 100 %** of the time (seed 31, 70 items).
+- 45 % of DSL-ambiguous items were answered confidently by the solver.
+
+Interpretation (and I think this is the most conceptually important finding): **"the
+information is insufficient" is not a property of the data. It is a property of the hypothesis
+space and its prior.** A system that says "I cannot determine this" is making a claim about
+its own representational capacity, not about the world. The same seven labelled examples are
+"ambiguous" to a 12-rule space and "determined" to a 383-hypothesis space — and the wider
+space was right.
+
+### EXP-6 — Continuity across restart
+
+`spike/exp6.py`: a **child process** re-evaluates 120 shifted items, reading only what was
+persisted to disk.
+
+| handoff | shifted acc | coverage |
+|---|---|---|
+| solver **code** present, no notes | 0.708 | 0.742 |
+| prose **notes** only (no solver code) | 0.133 | 1.000 |
+| notes + code | 0.708 | 0.742 |
+
+Records were perfectly preserved in the notes-only condition, and the capability was gone.
+**Preserving the research record is not preserving the capability.** Capability continuity
+required executable artefacts.
+
+---
+
+## 3. The neural subject (0.5B / 1.5B LLM) — measured, and largely negative
+
+I intended an LLM to be the main experimental subject. It is not usable as one, and I report
+that as a finding rather than replacing it silently.
+
+`spike/diag_format.py`, `spike/diag3.py`, `spike/diag.py` (deterministic likelihood readout over
+option letters; the readout was verified against free generation; an initial bug where
+`logits[:, -1]` read the *padding* position was found and fixed, see §6).
+
+Qwen2.5-0.5B-Instruct, SEQ-DEV, n=16 items unless stated:
+
+| prompt format | accuracy |
+|---|---|
+| multiple choice, 3 in-context demonstrations | 0.25 |
+| + explicit "reply with one letter" | 0.375 |
+| multiple choice, no demonstrations | 0.062 |
+| free generation, parse the number | 0.188 |
+| first differences pre-computed and shown (n=12) | 0.167 |
+| default method in six lines of code | **1.000** |
+
+RULE family: the model emits the letter "A" regardless of content; its apparent 0.667 DEV
+score is exactly the base rate of label 1 in the sample. A 1.5B model in bf16 showed the same
+pattern (0.12 SEQ-DEV); I did not fully validate bf16 numerics on this CPU, so I treat that
+number as inconclusive rather than as a measurement.
+
+Consequence: on this substrate the binding constraint for the neural subject is **not
+metacognition, it is competence**. It has no stable representation of the task, so asking
+whether it "knows when it is wrong" would measure noise. All questions about self-diagnosis,
+method development and evaluator design were therefore tested on a procedural subject where
+competence is controllable, and the LLM contributes a documented negative baseline.
+
+This is a genuine limitation of the session: **none of the positive results demonstrate that a
+neural network can do these things.** They demonstrate that a system built from explicit
+hypothesis spaces and internal validation can.
+
+---
+
+## 4. Answers to the mandate's specific questions
+
+- **Recognise limitations in its own understanding without being told.** Yes, in the measured
+  sense: a label-free internal backtest separated adequate from inadequate methods at
+  AUC 0.97–0.99, and drove abstention on a completely uncovered rule family (0.775) that it
+  had no name for. It did not need to know *what* was missing to know that *something* was.
+- **Determine why it is failing.** Partly. Signature-based diagnosis recovered 61 % of the
+  benefit of a supplied library, with high precision and low coverage. Attribution, not
+  search, is the bottleneck.
+- **Develop a new method.** Yes, in a bounded sense: families were constructed from detected
+  structural parameters (period, breakpoint, modulus, growth ratio) and validated without
+  labels. The vocabulary of signatures and constructors was still human-supplied; only the
+  instantiation and choice were autonomous.
+- **Validate the new method independently.** Yes: per-instance internal backtesting, with a
+  measured 15-point advantage over in-sample fit, and a measured detector AUC of 0.97.
+- **Test whether its methods of testing are adequate.** Yes, and this is where it got
+  interesting: I proposed an "improved" evaluator, measured it, found it won on shifted data
+  and lost 50 points on in-distribution data. A single-number claim of "better" was not
+  defensible, and I said so instead of picking the winning subset.
+- **Improve without each step being prescribed.** Qualified yes for *within-episode* method
+  revision; no demonstrated evidence for open-ended, self-directed research. The improvement
+  loop that optimised its own metric saturated at round 1 and never noticed.
+- **Continuity of capability.** Only via executable artefacts, not via documentation.
+
+---
+
+## 5. What I would do next, and why
+
+Chosen next steps, in the order I would pursue them:
+
+1. **Attack the diagnosis bottleneck**, since EXP-3 localises the failure there. Concretely:
+   treat diagnosis as *abduction over residuals* (fit a family, look at the residual's own
+   structure) rather than heuristics on raw differences, and measure on held-out families.
+2. **Give the evaluator a mixture-aware objective** instead of a single score, since EXP-7
+   shows the trade-off is real. A system that reports "this evaluator is better for shift, worse
+   for in-distribution" is behaving better than one that reports a single number.
+3. **Test whether a competent neural subject (≥7B or an API model) shows the same calibration
+   failures**, which the 0.5B model cannot answer. This needs either GPU or a paid API, i.e.
+   approval.
+4. **Move the substrate beyond numeric sequences**, because every positive result here shares
+   one generator family; that is a single-domain result however many seeds it has.
+
+---
+
+## 6. Errors I made, and what they cost
+
+These are recorded because they are evidence about self-evaluation, which is the subject.
+
+**INC-001/002 (tooling).** Twice I emitted `create_pr` where I meant `file_editor`; the second
+call reached GitHub with a placeholder repo and 404'd. No side effects (no remote exists, no
+branch, no PR). Documented in `INCIDENTS.md`.
+
+**INC-003 (measurement, serious).** My `Method` objects are stateful. `backtest()` and
+`probe_score()` refit them in place, so in two experiments the final prediction was sometimes
+read from a model left over from a *prefix or perturbed* fit. This produced a clean, plausible
+and **entirely false** result: "my improved robustness evaluator is worse (0.47 vs 0.79)".
+I caught it only by noticing that the same configuration produced 0.50 in one script and 0.79
+in another. After the fix, the conclusion reversed: the evaluator is +4.8 points better
+(p < 0.01 by bootstrap CI), and the earlier numbers are void. Fix: `Method.fresh()`; all
+evaluations now construct a new model per operation.
+*Lesson: cross-check the same quantity computed by two independent code paths. A plausible
+number is not a verified number.*
+
+**INC-004 (design, conceptual).** The first ambiguity test was tautological
+(an abstention rule defined by the ambiguity measure scored AUC = 1.0). It looked like the
+strongest result in the session and was worth nothing. Fix: independent criteria, which then
+refuted my original framing ("information is insufficient" is space-relative, not a property
+of the data).
+
+**INC-005 (statistic).** The 1.5B bf16 measurement may be numerically invalid on this CPU
+(no AVX-512 BF16); I flag it as inconclusive rather than reporting it as capability.
+
+---
+
+## 7. Limitations
+
+- **Single synthetic domain.** SEQ and RULE share a generator. Results are "generalisable
+  across seeds and across two task categories", not "generalisable capability".
+- **The library and the signature vocabulary are human-designed.** EXP-3 narrows the
+  prescription but does not eliminate it. The system does not invent new *kinds* of structure;
+  it instantiates and selects among kinds that a designer named.
+- **Ground truth is exact only because I generated it.** No experiment here involves real-world
+  ambiguity, noisy labels, or a goal the system chose for itself.
+- **No independent evaluator agent.** I was both the experimenter and the subject of the
+  metacognitive claims; the mitigations are deterministic scoring, held-out generators, and
+  cross-checks, not independence.
+- **My own instances are not hidden from me.** I could inspect any file. The mitigations are
+  procedural (item generation is code, scoring is deterministic, and I did not tune on the
+  test seeds).
+- **The neural baseline is weak (0.5B) and partly inconclusive (1.5B bf16).**
+
+---
+
+## 8. Resource usage (observable)
+
+- Wall clock for the research run: ~2 h. Compute: 4 vCPU, ≤10 GB RSS peak (1.5B fp32).
+- Disk: ~3 GB model cache (`/workspace/.cache/huggingface`), ~200 KB of results.
+- No paid APIs, no purchases, no external services beyond model weights and PyPI.
+- Total experiment runtime: EXP-2/3/4/5/6/7 together ≈ 4 min of CPU; the LLM probes dominate
+  (~40 min) and produced the least informative results per minute.

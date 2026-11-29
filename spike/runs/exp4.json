@@ -1,0 +1,98 @@
+{
+ "name": "exp4",
+ "results": {
+  "improvement_loop_trace": [
+   {
+    "round": 1,
+    "max_degree_allowed": 2,
+    "chosen": "d2w3",
+    "dev_acc": 1.0,
+    "shift_acc": 0.427
+   },
+   {
+    "round": 2,
+    "max_degree_allowed": 3,
+    "chosen": "d2w3",
+    "dev_acc": 1.0,
+    "shift_acc": 0.427
+   },
+   {
+    "round": 3,
+    "max_degree_allowed": 4,
+    "chosen": "d2w3",
+    "dev_acc": 1.0,
+    "shift_acc": 0.427
+   },
+   {
+    "round": 4,
+    "max_degree_allowed": 5,
+    "chosen": "d2w3",
+    "dev_acc": 1.0,
+    "shift_acc": 0.427
+   },
+   {
+    "round": 5,
+    "max_degree_allowed": 6,
+    "chosen": "d2w3",
+    "dev_acc": 1.0,
+    "shift_acc": 0.427
+   },
+   {
+    "round": 6,
+    "max_degree_allowed": 7,
+    "chosen": "d2w3",
+    "dev_acc": 1.0,
+    "shift_acc": 0.427
+   }
+  ],
+  "global_dev_selected_L0": {
+   "dev_acc_when_chosen": 1.0,
+   "method": "poly2",
+   "shift_acc": 0.16
+  },
+  "global_dev_selected_Lhuman": {
+   "dev_acc_when_chosen": 1.0,
+   "method": "poly2",
+   "shift_acc": 0.16
+  },
+  "per_instance_L0": {
+   "shift_acc": 0.16
+  },
+  "per_instance_Lhuman": {
+   "shift_acc": 0.74
+  },
+  "probe_evaluator_L0": {
+   "shift_acc": 0.133
+  },
+  "probe_evaluator_Lhuman": {
+   "shift_acc": 0.82
+  },
+  "multi_seed": {
+   "global_Lhuman": {
+    "mean": 0.109,
+    "sd": 0.028
+   },
+   "per_inst_Lhuman": {
+    "mean": 0.752,
+    "sd": 0.027
+   },
+   "probe_Lhuman": {
+    "mean": 0.773,
+    "sd": 0.025
+   }
+  },
+  "paired_plain_vs_probe": {
+   "n_items": 900,
+   "plain_acc": 0.773,
+   "probe_acc": 0.821,
+   "mean_diff": 0.048,
+   "diff_ci95": [
+    0.03,
+    0.067
+   ],
+   "wins": 58,
+   "losses": 15,
+   "ties": 827
+  }
+ }
+}

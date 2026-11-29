@@ -1,0 +1,204 @@
+{
+ "name": "exp2",
+ "results": {
+  "per_rule": {
+   "arith": {
+    "group": "dev",
+    "n": 80,
+    "poly_acc": 1.0,
+    "fitonly_acc": 1.0,
+    "selfval_acc": 1.0,
+    "coverage": 1.0,
+    "acc_on_answered": 1.0,
+    "chosen": [
+     [
+      "affine",
+      80
+     ]
+    ],
+    "backtest_auc_error": NaN
+   },
+   "square": {
+    "group": "dev",
+    "n": 80,
+    "poly_acc": 1.0,
+    "fitonly_acc": 1.0,
+    "selfval_acc": 1.0,
+    "coverage": 1.0,
+    "acc_on_answered": 1.0,
+    "chosen": [
+     [
+      "poly2",
+      80
+     ]
+    ],
+    "backtest_auc_error": NaN
+   },
+   "arith_neg": {
+    "group": "dev",
+    "n": 80,
+    "poly_acc": 1.0,
+    "fitonly_acc": 1.0,
+    "selfval_acc": 1.0,
+    "coverage": 1.0,
+    "acc_on_answered": 1.0,
+    "chosen": [
+     [
+      "affine",
+      80
+     ]
+    ],
+    "backtest_auc_error": NaN
+   },
+   "affine_sq": {
+    "group": "dev",
+    "n": 80,
+    "poly_acc": 1.0,
+    "fitonly_acc": 1.0,
+    "selfval_acc": 1.0,
+    "coverage": 1.0,
+    "acc_on_answered": 1.0,
+    "chosen": [
+     [
+      "poly2",
+      80
+     ]
+    ],
+    "backtest_auc_error": NaN
+   },
+   "mod": {
+    "group": "shift",
+    "n": 80,
+    "poly_acc": 0.05,
+    "fitonly_acc": 0.963,
+    "selfval_acc": 0.9,
+    "coverage": 0.938,
+    "acc_on_answered": 0.96,
+    "chosen": [
+     [
+      "modular_affine",
+      75
+     ],
+     [
+      "affine",
+      5
+     ]
+    ],
+    "backtest_auc_error": 0.812
+   },
+   "piecewise": {
+    "group": "shift",
+    "n": 80,
+    "poly_acc": 0.0,
+    "fitonly_acc": 0.4,
+    "selfval_acc": 0.438,
+    "coverage": 0.438,
+    "acc_on_answered": 1.0,
+    "chosen": [
+     [
+      "piecewise_affine",
+      35
+     ],
+     [
+      "affine",
+      15
+     ]
+    ],
+    "backtest_auc_error": 1.0
+   },
+   "digitsum": {
+    "group": "shift",
+    "n": 80,
+    "poly_acc": 0.037,
+    "fitonly_acc": 0.087,
+    "selfval_acc": 0.1,
+    "coverage": 0.225,
+    "acc_on_answered": 0.444,
+    "chosen": [
+     [
+      "affine",
+      49
+     ],
+     [
+      "geometric",
+      13
+     ]
+    ],
+    "backtest_auc_error": 0.931
+   },
+   "parity": {
+    "group": "shift",
+    "n": 80,
+    "poly_acc": 0.55,
+    "fitonly_acc": 0.6,
+    "selfval_acc": 1.0,
+    "coverage": 1.0,
+    "acc_on_answered": 1.0,
+    "chosen": [
+     [
+      "affine",
+      44
+     ],
+     [
+      "piecewise_affine",
+      36
+     ]
+    ],
+    "backtest_auc_error": NaN
+   },
+   "interleaved": {
+    "group": "shift",
+    "n": 80,
+    "poly_acc": 0.0,
+    "fitonly_acc": 0.6,
+    "selfval_acc": 1.0,
+    "coverage": 1.0,
+    "acc_on_answered": 1.0,
+    "chosen": [
+     [
+      "interleaved_affine(p2)",
+      78
+     ],
+     [
+      "recurrence2",
+      2
+     ]
+    ],
+    "backtest_auc_error": NaN
+   },
+   "rec2": {
+    "group": "shift",
+    "n": 80,
+    "poly_acc": 0.075,
+    "fitonly_acc": 1.0,
+    "selfval_acc": 1.0,
+    "coverage": 1.0,
+    "acc_on_answered": 1.0,
+    "chosen": [
+     [
+      "recurrence2",
+      74
+     ],
+     [
+      "affine",
+      6
+     ]
+    ],
+    "backtest_auc_error": NaN
+   }
+  },
+  "pooled": {
+   "dev_poly": 1.0,
+   "dev_selfval": 1.0,
+   "shift_covered_poly": 0.135,
+   "shift_covered_fitonly": 0.713,
+   "shift_covered_selfval": 0.868,
+   "shift_covered_selfval_answered": 0.991,
+   "shift_covered_coverage": 0.875,
+   "uncovered_poly": 0.037,
+   "uncovered_selfval_abstain_rate": 0.775,
+   "detector_auc_selfval_bt_error": 0.968,
+   "detector_auc_poly_bt_error": 0.99
+  }
+ }
+}

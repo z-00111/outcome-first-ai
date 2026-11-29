@@ -1,0 +1,8 @@
+nohup: ignoring input
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6732.72it/s]
+rss_GB 0.49
+SEQ-DEV llm 0.12 default 1 8
+SEQ-SHIFT llm 0.33 default 0.08 12
+RULE-DEV llm 0.5 stump 1 8
+RULE-SHIFT llm 0.4 stump 0.6 10
+elapsed 138.0 rss_GB 5.33
