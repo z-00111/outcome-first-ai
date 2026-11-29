@@ -64,3 +64,18 @@ develop new methods, validate them without labels, and improve. Started from an 
 - Nothing has been pushed to a public remote. Publication decisions are in
   `PUBLICATION_CHECKLIST.md`.
 
+
+## EVAL-1 (continuation, 2026-11-29)
+
+- Run contract tests first: `python3 -m experiments.eval1.test_contract`.
+- Full run: `python3 -m experiments.eval1.run --seeds 1001-1010 --items 60 --out experiments/eval1/runs/eval1.json`
+  (≈4 min, stdlib only). Analysis: `python3 -m experiments.eval1.analyze experiments/eval1/runs/eval1.json`.
+- The pre-registration (`experiments/eval1/PREREGISTRATION.md`) is frozen. Do not edit hypotheses
+  or thresholds after seeing results; append to `DEVIATIONS.md` instead.
+- `random_eval` must choose among evaluators, **not** DAGs. The first run got this wrong and was
+  discarded (INC-007). The random-DAG case is `random_structure`, exploratory only.
+- 36 % of items are exact ties where both evaluators select the same DAG. Any choice-accuracy or
+  AUC statistic must report ties separately; see `RESULTS.md` §4.
+- The world generator floors mechanism probabilities at 5 % so every CPT row is identifiable
+  (INC-009). Do not remove the floor without re-running the contract tests.
+

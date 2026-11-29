@@ -548,3 +548,35 @@ open problem, and the next substrate is not a variation of this one.
 ```
 Each writes JSON to `spike/runs/` and prints a one-line summary. Total deterministic runtime
 < 5 min except EXP-1 (~12 min, CPU inference). Raw model logs are in `logs/`.
+
+---
+
+## 11. Post-handover continuation (2026-11-29)
+
+This section was added after the v2.0 programme closed. It does not revise any v2.0 result.
+
+The handover audit (`HANDOVER_AUDIT.md`) resolved the nine open gaps and identified the most
+important unanswered question: the prior work never tested whether the system can detect that
+its **evaluator** is inadequate. Every positive result above relied on a designer-supplied
+evaluator that happened to fit the task.
+
+That question was pre-registered and tested as **EVAL-1** in a new domain (discrete structural
+causal models, no shared primitives with SEQ/RULE). The system had to predict a held-out
+intervention while choosing between an observational evaluator (defective), an interventional
+evaluator, and a hybrid, using only data it collected.
+
+Result, in one line: **the default evaluator was repaired from 0.0817 to 0.0406 mean TV,
+recovering 81 % of the gap to the oracle structure (0.0309); active data collection after repair
+reached 0.0313.** The repair generalised across all pre-registered mechanism splits. The
+self-diagnostic was only moderately calibrated (AUC 0.70–0.77), and 36 % of items were exact
+ties, so the honest claim is "detect and switch reliably", not "perfectly calibrated
+meta-evaluation".
+
+Full report: `experiments/eval1/RESULTS.md`. Pre-registration:
+`experiments/eval1/PREREGISTRATION.md`. Raw data: `experiments/eval1/runs/eval1.json`.
+Deviations: `experiments/eval1/DEVIATIONS.md`.
+
+This remains a **procedural** result, not a language-model result, and it is not independently
+replicated. The successor question is whether the system can **construct** an evaluator that was
+not in its menu (EVAL-2).
+

@@ -74,3 +74,25 @@ not re-executed. Those are the honest gaps.
 **How to close them.** Independent re-implementation of `spike/tasks.py` from its contract
 (without reading the generator) and re-running EXP-2/3/4/8 would be the strongest test. Failing
 that, re-running this repository from a clean clone on different hardware is the minimum.
+
+---
+
+## EVAL-1 — continuation experiment (2026-11-29)
+
+| Experiment | What it tests | Level | Artefact | Notes |
+|---|---|---|---|---|
+| EVAL-1 | Can the system detect that its default **evaluator** is inadequate and replace it, in a discrete causal domain with no shared primitives? | **L3** (10-item determinism confirmed; full 600-item re-run byte-identical, `experiments/eval1/RESULTS.md` §10) | `experiments/eval1/runs/eval1.json` | Procedural subject. 600 items × 8 conditions. |
+
+Per-claim status (details in `experiments/eval1/RESULTS.md`):
+
+| Claim | Level | Caveat |
+|---|---|---|
+| A system can detect that its observational evaluator is inadequate and switch to an interventional one, recovering most of the gain (0.0817 → 0.0406 TV; 81 % of the oracle gap) | L3 | Procedural mechanism; synthetic domain; same agent. |
+| The repair generalises across DAG families, colliders, entropy levels and descendant targets | L3 | All six pre-registered splits. |
+| Active data collection after repair nearly reaches the oracle (0.0313 vs 0.0309) | L3 | Pre-registered effect threshold for H2 narrowly missed (0.0093 < 0.01). |
+| The self-diagnostic is well calibrated | **Not established** | AUC 0.7675 with ties, 0.7028 excluding 216 exact ties. Treat as moderate, not strong. |
+| The system can *construct* a new evaluator not in its menu | **Not tested** | It selects among three supplied evaluators. EVAL-2 is the successor. |
+
+**Still no L4 anywhere in the programme.** EVAL-1 was produced by the same agent, in the same
+container, with the same code. Independent re-implementation is the next step.
+

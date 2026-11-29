@@ -62,10 +62,36 @@ LLM evidence here is a negative baseline.
 
 ---
 
+## Continuation (2026-11-29): EVAL-1 — can the system repair its own evaluator?
+
+The handover audit (`HANDOVER_AUDIT.md`) found that every positive result above depended on a
+designer-supplied evaluator that happened to fit the task. The system had detected inadequate
+*methods*, but never inadequate *evaluation*.
+
+**EVAL-1** tested that in a new domain with no shared primitives: discrete structural causal
+models, where the system must predict a held-out intervention while choosing between an
+observational evaluator (the defective default), an interventional evaluator, and a hybrid,
+using only data it collects.
+
+**Result:** the default evaluator was repaired from **0.0817 to 0.0406 mean TV**, recovering
+**81 %** of the gap to the oracle structure (0.0309); active data collection after repair reached
+**0.0313**. The repair generalised across all six pre-registered mechanism splits.
+
+The honest caveats: the self-diagnostic is only moderately calibrated (AUC 0.77 with ties, 0.70
+without), 36 % of items are exact ties where both evaluators pick the same DAG, and one
+pre-registered effect threshold (H2) was missed by 0.0007 TV. This is "detect and switch
+reliably", not "perfect meta-evaluation". It is a **procedural** result, not a language-model
+result, and it is not independently replicated.
+
+Full report: [`experiments/eval1/RESULTS.md`](experiments/eval1/RESULTS.md). Pre-registration:
+[`experiments/eval1/PREREGISTRATION.md`](experiments/eval1/PREREGISTRATION.md).
+
+
 ## Repository layout
 
 ```
 REPORT.md                  the full research report (start here)
+HANDOVER_AUDIT.md          resolution of the nine handover gaps + scientific assessment
 EVIDENCE_LEVELS.md         executed vs validated vs reproduced vs hypothesis, per claim
 ERRATA.md                  every correction made after first publication, with evidence
 REPRODUCIBILITY.md         environment, exact commands, hashes, known portability limits
@@ -78,6 +104,12 @@ spike/                     substrate + experiments (stdlib only for EXP-2..8)
   synthesize.py            signature-based method synthesis
   exp1.py .. exp8.py       experiments
   runs/*.json              raw results (never edited)
+experiments/eval1/         EVAL-1: recursive evaluator repair (pre-registered, new domain)
+  PREREGISTRATION.md       hypotheses and criteria, fixed before implementation
+  RESULTS.md               results, verdicts, limitations
+  scm.py, inference.py     discrete causal world + evaluators
+  run.py, analyze.py       runner and analysis
+  runs/*.json              raw per-item records
 logs/                      verbatim run logs
 provenance/                conversation index, chronology, experiment ledger
 archive/v1.0-.../          an earlier, separate programme (preserved, not merged)

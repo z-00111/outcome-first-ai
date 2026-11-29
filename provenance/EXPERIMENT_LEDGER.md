@@ -77,3 +77,21 @@ v1.0 register and must not be cited as results.
 
 v1.0 was **not** re-executed during this preservation pass. Its JSON is preserved as produced
 (level L1 in `EVIDENCE_LEVELS.md`).
+
+---
+
+## EVAL-1 — continuation experiment (2026-11-29)
+
+| ID | Script | Raw output | Report | Written (UTC) | Reproduction |
+|---|---|---|---|---|---|
+| EVAL-1 | `experiments/eval1/scm.py`, `inference.py`, `run.py`, `analyze.py` | `experiments/eval1/runs/eval1.json`, `runs/eval1_analysis.json` | `experiments/eval1/RESULTS.md` | 2026-11-29, continuation session | 10-item determinism confirmed; full 600-item re-run recorded in `RESULTS.md` §10 |
+
+Design documents: `experiments/eval1/PREREGISTRATION.md` (fixed before implementation),
+`DEVIATIONS.md` (D-1 … D-5), `test_contract.py` (contract tests, all passing).
+
+Scope: 10 seeds × 60 items × 8 conditions = 600 items, 4,800 condition records. Pure standard
+library, 228 s, no GPU, no external services.
+
+This is a **new domain** (discrete causal SCMs) and a **new question** (evaluator repair), not a
+repeat of EXP-1 … EXP-8. It is reported separately and does not alter the v2.0 results.
+

@@ -107,3 +107,43 @@ licence.
 **Corrections to earlier entries.** The timestamps in the entries above (08:00 … 10:05) are
 narrative, not wall-clock. Actual session window: 07:50:31–08:39:52 UTC. See E-002.
 
+
+## Continuation session (2026-11-29, 08:51 onward) — audit and EVAL-1
+
+**Mandate.** The full handover was received after the preservation pass. It authorises continued
+research and asks for the actual state, an audit, preservation, a scientific assessment, and the
+most important next experiment.
+
+**Audit.** The nine gaps in handover §18 were resolved with evidence (`HANDOVER_AUDIT.md`):
+RULE results complete; EXP-1 job terminated and re-run to completion; report includes EXP-8 and
+EXP-1; commit contains all raw data; `create_pr` incidents are two different calls (validation
+error at 07:55:22, real 404 at 08:11:14); evaluator figures reconciled across EXP-4/EXP-7;
+resource accounting $0.2757 (v2.0) and $0.2385 (v1.0); stopping decision consistent; EXP-2…8
+reproduce.
+
+**Scientific judgement.** The strongest prior result is per-instance selection under shift. The
+biggest gap is that every positive result depended on a designer-supplied evaluator. The system
+detected inadequate *methods*, not inadequate *evaluation*.
+
+**Decision.** Run EVAL-1: recursive evaluator repair in discrete causal systems, a domain with
+no shared primitives. Pre-registered before implementation (`experiments/eval1/PREREGISTRATION.md`).
+
+**Execution.**
+- Contract tests passed (exact do-calculus, sampling, CPT recovery, determinism).
+- First full run exposed INC-007 (random control was a random DAG); discarded.
+- Corrected run: 10 seeds × 60 items × 8 conditions, 228 s, 4,800 records.
+- Analysis: paired bootstrap, detection AUC, recovery, six stratified splits.
+
+**Result.** Default evaluator repaired 0.0817 → 0.0406 mean TV (81 % of the oracle gap);
+active after repair 0.0313 vs oracle 0.0309. H1, H4, H5, H6 supported. H2 missed its effect
+threshold by 0.0007 TV. H3 is fragile (AUC 0.7675 with ties, 0.7028 excluding 216 ties).
+36 % of items are exact ties where both evaluators select the same DAG.
+
+**Interpretation.** The system reliably detects that its evaluator is inadequate and switches,
+but its confidence signal is only moderately calibrated. This is "detect and repair", not
+"perfect meta-evaluation". It is a procedural result, not an LLM result.
+
+**Next.** EVAL-2: can the system *construct* an evaluator not in its menu, rather than select
+among supplied ones? That is the remaining step between "repair" and "develop its own capacity
+to develop".
+

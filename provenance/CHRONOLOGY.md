@@ -79,3 +79,28 @@ It is preserved under `archive/v1.0-independent-research/`.
 6. **Stop on discriminating power, not on a milestone** (`REPORT.md` §9).
 7. **Correct in public, do not rewrite history.** The final pass corrected two claims and one
    metadata error in new commits, leaving the originals in Git and quoting them in `ERRATA.md`.
+
+## Continuation session — handover audit and EVAL-1
+
+| Time (approx.) | Event |
+|---|---|
+| 08:51 | Full handover mandate received. Preservation pass ends; research resumes. |
+| 08:52–09:05 | Nine handover gaps resolved from event logs and raw JSON (`HANDOVER_AUDIT.md`). |
+| 09:05 | Scientific assessment: strongest prior result is per-instance selection; biggest gap is evaluator repair. EVAL-1 chosen. |
+| 09:05–09:12 | EVAL-1 pre-registered (`experiments/eval1/PREREGISTRATION.md`), before any code. |
+| 09:12–09:25 | `scm.py`, `inference.py`, `run.py`, `test_contract.py` implemented. Contract tests pass after flooring sparse CPTs (INC-009). |
+| 09:25–09:30 | Smoke and 10-item determinism checks: byte-identical JSON. |
+| 09:30–09:34 | First full 600-item run. Discarded: `random_eval` was implemented as a random DAG (INC-007). |
+| 09:34–09:38 | Control fixed; `random_structure` added as exploratory control; corrected full run (8 conditions, 228 s). |
+| 09:38–09:45 | Analysis: H1/H4/H5/H6 supported; H2 missed threshold; H3 fragile. Report written. |
+| 09:45–09:50 | Governance updates (LOG, INCIDENTS, EVIDENCE_LEVELS, ledger, README, REPORT §11) and commit. |
+
+**Key decision.** EVAL-1 asks whether the system can evaluate its evaluator, because that is the
+difference between optimising inside a supplied frame and developing its own capacity to develop.
+It is deliberately in a new domain (discrete causal SCMs) to avoid reusing SEQ/RULE primitives.
+
+**Key negative/nuanced finding.** The system switches away from the defective evaluator in 97.5 %
+of items and recovers 81 % of the oracle gap, but its confidence signal is only moderately
+calibrated (AUC 0.70–0.77) and 36 % of items are exact ties. The claim is therefore "detect and
+switch reliably", not "perfect meta-evaluation".
+

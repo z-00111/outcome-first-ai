@@ -93,3 +93,49 @@ minimum bar before a claim is labelled "replicated".
 **Outcome.** No raw data were altered. Two headline descriptions were corrected and one
 metadata error was fixed; the deterministic results were reproduced byte-for-byte.
 
+
+## INC-007 — `random_eval` control was implemented as a random DAG (EVAL-1)
+
+**What happened.** In the first full EVAL-1 run, the negative control labelled `random_eval`
+selected a **random DAG** and fitted its CPTs, instead of choosing uniformly among the three
+evaluators as pre-registered. The result (mean TV 0.0931) was therefore a random-structure
+control, not a random-evaluator control.
+
+**How it was caught.** During analysis, `random_eval` was *worse* than the default `obs_passive`,
+which is impossible if it is a uniform mixture of an evaluator that is usually better and one
+that is usually worse. The code was inspected and the mismatch with the pre-registration found.
+
+**Impact.** The first 600-item run was discarded. No result from it is reported. The control was
+fixed to choose uniformly among `obs`, `int`, `hybrid`; the random-DAG case was retained as an
+extra, clearly labelled exploratory control (`random_structure`). The corrected run is the one in
+`experiments/eval1/runs/eval1.json` (mean `random_eval` 0.0555, correctly between 0.0817 and
+0.0406).
+
+**Lesson.** A control is only a control if it matches its pre-registered definition. The
+impossibility check ("a uniform mixture cannot be worse than both components") is what exposed
+it, and that check should be part of the analysis, not an afterthought.
+
+## INC-008 — `analyze.py` crashed on a generator in `mean()`
+
+**What happened.** The first analysis run raised `TypeError: object of type 'generator' has no
+len()` because `mean()` assumed a sized sequence while `boot_diff` passed a generator.
+
+**Impact.** None on data; the analysis was re-run after converting the input to a list. Recorded
+for completeness because analysis code is part of the evidence chain.
+
+## INC-009 — unidentifiable CPT row in the EVAL-1 world generator
+
+**What happened.** The first contract test failed because a root CPT drew a value with
+probability 1.5e-5; over 20,000 samples that parent configuration was never observed, so its
+child CPT row remained at the Laplace prior and the fitted model predicted uniform.
+
+**Diagnosis.** This is correct behaviour of the estimator, not a bug: the row is not identifiable
+from finite data. But it makes some items unscoreable for reasons unrelated to the hypothesis.
+
+**Correction.** The world generator now floors every mechanism probability at 5 %
+(`0.85 * Dirichlet + 0.15/3`) before the reported run. This changes the population of SCMs, not
+the inference procedure. Contract tests pass after the change (worst CPT recovery TV 0.023).
+
+**Impact.** The reported EVAL-1 results are from the floored generator. The change was made
+before the reported run and is recorded in `experiments/eval1/DEVIATIONS.md` D-1/D-3 context.
+

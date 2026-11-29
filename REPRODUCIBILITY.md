@@ -135,3 +135,32 @@ same path for the child and still matched. This is a code-portability issue, not
 | Disk | ~3 GB model cache, ~200 KB results |
 | External services | PyPI and Hugging Face model weights only; no paid APIs |
 | Final preservation pass | 2026-11-29 08:51 → 09:0x UTC, ≈15 min |
+
+## 6. EVAL-1 (continuation, 2026-11-29)
+
+EVAL-1 uses only the Python standard library and does not touch the `spike/` substrate.
+
+```bash
+python3 -m experiments.eval1.test_contract
+python3 -m experiments.eval1.run --seeds 1001-1010 --items 60 \
+  --out experiments/eval1/runs/eval1.json
+python3 -m experiments.eval1.analyze experiments/eval1/runs/eval1.json
+```
+
+Or run the wrapper: `./experiments/eval1/reproduce.sh` (writes to `/tmp` and compares hashes).
+
+| Item | Value |
+|---|---|
+| Python | 3.x standard library only (`random`, `itertools`, `math`, `json`, `statistics`) |
+| Seeds | 1001–1010, 60 items each (600 items) |
+| Conditions | 8 (6 pre-registered + 1 corrected control + 1 exploratory control) |
+| Records | 4,800 |
+| Runtime | 228–231 s, single process |
+| Memory | < 200 MB |
+| External services | none |
+| Committed JSON SHA-256 | `db22e9960da7435da218533e834bc39e969917d2212272c8bda06cfcefdfd945` |
+| Independent re-run SHA-256 | `db22e9960da7435da218533e834bc39e969917d2212272c8bda06cfcefdfd945` |
+
+The match is a determinism check in the same container, not an independent re-implementation.
+EVAL-1 remains **L3** in `EVIDENCE_LEVELS.md`.
+
