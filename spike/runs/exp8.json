@@ -1,0 +1,67 @@
+{
+ "name": "exp8",
+ "results": {
+  "expressiveness_curve": {
+   "max_degree=2": {
+    "dev": 1.0,
+    "shift": 0.78
+   },
+   "max_degree=3": {
+    "dev": 1.0,
+    "shift": 0.78
+   },
+   "max_degree=4": {
+    "dev": 1.0,
+    "shift": 0.78
+   },
+   "max_degree=5": {
+    "dev": 1.0,
+    "shift": 0.78
+   },
+   "max_degree=6": {
+    "dev": 1.0,
+    "shift": 0.78
+   },
+   "max_degree=8": {
+    "dev": 1.0,
+    "shift": 0.78
+   }
+  },
+  "horizon_sweep_with_overfit_models": {
+   "horizon=1": {
+    "dev": 1.0,
+    "shift": 0.89
+   },
+   "horizon=2": {
+    "dev": 1.0,
+    "shift": 0.78
+   },
+   "horizon=3": {
+    "dev": 1.0,
+    "shift": 0.32
+   }
+  },
+  "mdl_penalty_sweep": {
+   "mdl=0.0": {
+    "dev": 1.0,
+    "shift": 0.8
+   },
+   "mdl=0.004": {
+    "dev": 1.0,
+    "shift": 0.78
+   },
+   "mdl=0.02": {
+    "dev": 1.0,
+    "shift": 0.77
+   },
+   "mdl=0.05": {
+    "dev": 1.0,
+    "shift": 0.59
+   },
+   "mdl=0.1": {
+    "dev": 0.95,
+    "shift": 0.53
+   }
+  }
+ }
+}

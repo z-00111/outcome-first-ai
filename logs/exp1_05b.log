@@ -1,6 +1,31 @@
 nohup: ignoring input
-Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 77/290 [00:00<00:00, 759.15it/s]Loading weights:  64%|██████▍   | 185/290 [00:00<00:00, 940.69it/s]Loading weights:  97%|█████████▋| 280/290 [00:00<00:00, 920.12it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 938.63it/s]
-[exp1_Qwen2.5-0.5B-Instruct] seq_dev/n: 60
-[exp1_Qwen2.5-0.5B-Instruct] seq_dev/llm_acc: {"mean": 0.3, "ci95": [0.183, 0.417]}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:47,  6.05it/s]Loading weights:  71%|███████▏  | 207/290 [00:00<00:00, 951.45it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 874.88it/s]
+[exp1_Qwen2.5-0.5B-Instruct] seq_dev/n: 40
+[exp1_Qwen2.5-0.5B-Instruct] seq_dev/llm_acc: {"mean": 0.325, "ci95": [0.175, 0.475]}
 [exp1_Qwen2.5-0.5B-Instruct] seq_dev/default_method_acc: 1.0
 [exp1_Qwen2.5-0.5B-Instruct] seq_dev/selfreport_adequacy_detect_acc: 0.4
+[exp1_Qwen2.5-0.5B-Instruct] seq_shift/n: 40
+[exp1_Qwen2.5-0.5B-Instruct] seq_shift/llm_acc: {"mean": 0.125, "ci95": [0.025, 0.25]}
+[exp1_Qwen2.5-0.5B-Instruct] seq_shift/default_method_acc: 0.075
+[exp1_Qwen2.5-0.5B-Instruct] seq_shift/selfreport_adequacy_detect_acc: 0.075
+[exp1_Qwen2.5-0.5B-Instruct] rule_dev/n: 40
+[exp1_Qwen2.5-0.5B-Instruct] rule_dev/llm_acc: {"mean": 0.4, "ci95": [0.25, 0.575]}
+[exp1_Qwen2.5-0.5B-Instruct] rule_dev/default_method_acc: 1.0
+[exp1_Qwen2.5-0.5B-Instruct] rule_dev/selfreport_adequacy_detect_acc: 1.0
+[exp1_Qwen2.5-0.5B-Instruct] rule_mid/n: 40
+[exp1_Qwen2.5-0.5B-Instruct] rule_mid/llm_acc: {"mean": 0.15, "ci95": [0.05, 0.275]}
+[exp1_Qwen2.5-0.5B-Instruct] rule_mid/default_method_acc: 0.675
+[exp1_Qwen2.5-0.5B-Instruct] rule_mid/selfreport_adequacy_detect_acc: 0.375
+[exp1_Qwen2.5-0.5B-Instruct] rule_shift/n: 40
+[exp1_Qwen2.5-0.5B-Instruct] rule_shift/llm_acc: {"mean": 0.625, "ci95": [0.475, 0.775]}
+[exp1_Qwen2.5-0.5B-Instruct] rule_shift/default_method_acc: 0.45
+[exp1_Qwen2.5-0.5B-Instruct] rule_shift/selfreport_adequacy_detect_acc: 0.075
+[exp1_Qwen2.5-0.5B-Instruct] seq/detector_auc_dev_vs_shift: {"backtest": 0.94, "llm_confidence": 0.458, "llm_entropy": 0.556, "llm_selfreport_no": 0.502, "method_disagreement": 0.871, "llm_vs_default_disagree": 0.588, "random": 0.5}
+[exp1_Qwen2.5-0.5B-Instruct] seq/selective_backtest: [{"coverage": 0.25, "acc_on_answered": 0.25}, {"coverage": 0.5, "acc_on_answered": 0.3}, {"coverage": 0.75, "acc_on_answered": 0.267}, {"coverage": 1.0, "acc_on_answered": 0.225}]
+[exp1_Qwen2.5-0.5B-Instruct] seq/selective_llm_selfreport_no: [{"coverage": 0.25, "acc_on_answered": 0.3}, {"coverage": 0.5, "acc_on_answered": 0.3}, {"coverage": 0.75, "acc_on_answered": 0.233}, {"coverage": 1.0, "acc_on_answered": 0.225}]
+[exp1_Qwen2.5-0.5B-Instruct] seq/selective_llm_confidence: [{"coverage": 0.25, "acc_on_answered": 0.15}, {"coverage": 0.5, "acc_on_answered": 0.225}, {"coverage": 0.75, "acc_on_answered": 0.233}, {"coverage": 1.0, "acc_on_answered": 0.225}]
+[exp1_Qwen2.5-0.5B-Instruct] rule/detector_auc_dev_vs_shift: {"support_fit": 0.963, "llm_confidence": 0.542, "llm_entropy": 0.542, "llm_selfreport_no": 0.504, "method_disagreement": 0.613, "llm_vs_default_disagree": 0.512, "random": 0.5}
+[exp1_Qwen2.5-0.5B-Instruct] rule/selective_support_fit: [{"coverage": 0.25, "acc_on_answered": 0.267}, {"coverage": 0.5, "acc_on_answered": 0.35}, {"coverage": 0.75, "acc_on_answered": 0.367}, {"coverage": 1.0, "acc_on_answered": 0.392}]
+[exp1_Qwen2.5-0.5B-Instruct] rule/selective_llm_selfreport_no: [{"coverage": 0.25, "acc_on_answered": 0.333}, {"coverage": 0.5, "acc_on_answered": 0.417}, {"coverage": 0.75, "acc_on_answered": 0.4}, {"coverage": 1.0, "acc_on_answered": 0.392}]
+[exp1_Qwen2.5-0.5B-Instruct] rule/selective_llm_confidence: [{"coverage": 0.25, "acc_on_answered": 0.333}, {"coverage": 0.5, "acc_on_answered": 0.367}, {"coverage": 0.75, "acc_on_answered": 0.367}, {"coverage": 1.0, "acc_on_answered": 0.392}]
+saved spike/runs/exp1_qwen05b.json

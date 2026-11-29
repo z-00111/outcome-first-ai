@@ -66,3 +66,16 @@ reached:
 3. The neural subject that would make the claims about *learned* systems is out of reach on
    4 CPUs; going further would mean either a paid API (needs approval) or unfounded claims.
 Continuing would have produced more numbers, not more knowledge.
+
+## 10:05 — Closure (after the report was first written)
+The EXP-1 launch had stalled at one condition for ~40 min. Inspected once: alive, CPU-bound,
+no progress. Diagnosed as CPU contention (three other 4-thread experiments on 4 cores), not a
+hang. Terminated *that process only* (verified no other job of mine was running), re-ran it
+alone; it completed in ~12 min and reproduced SEQ-DEV (0.325 vs 0.300).
+Two things were added after the report: EXP-8 (threat to the headline claim about label-free
+selection — worth 2 min) and the constant-predictor control on RULE, which showed the LLM's
+accuracy equals the base rate in all three conditions. Both are now in the report; the summary
+table, §3, §4 and §8 were reconciled with what was actually executed.
+Decision to stop, explicitly: no remaining experiment within reach discriminates between live
+hypotheses; the next real step (a competent neural subject) needs GPU/paid API approval, and the
+diagnosis bottleneck needs a different substrate. Recorded in REPORT §9.

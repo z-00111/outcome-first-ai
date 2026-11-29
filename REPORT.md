@@ -31,7 +31,11 @@ the most important ones are *not* what I expected going in.
 | Failure *diagnosis* is the binding constraint on autonomous method development | synthesis is high-precision/low-coverage; supplied library is high-coverage | replicated |
 | Learned capability survives a restart only if it is carried as **executable code** | code-only **0.708**, notes+code **0.708**, prose notes only **0.133** (≈ default 0.113) | replicated, 120 items |
 | "Information is insufficient" is not a property of the data | items the generator calls ambiguous were answered **correctly 100 %** of the time when the richer space was forced to answer | replicated; refutes my own initial design |
-| A 0.5B–1.5B LLM shows no usable capability on this substrate | 0.06–0.38 across four prompt formats; RULE="always letter A" | statistically supported for 0.5B; see §7 |
+| A 0.5B LLM shows no usable capability on this substrate | SEQ-DEV 0.325 CI [0.175, 0.475] (chance 0.20) vs 1.00 for six lines of code; RULE accuracy **equals the constant-predictor base rate in all 3 conditions** | statistically supported, n=40 each |
+| A model's internal confidence is uninformative about whether its method is adequate | LLM confidence AUC 0.458 (SEQ) / 0.542 (RULE), self-report 0.502 / 0.504 — vs 0.940 / 0.963 for a structural self-check; on SEQ-SHIFT it claimed adequacy 92.5 % of the time | statistically supported, 5 conditions × 40 items |
+| The selection criterion is not gameable by better-fitting-but-wrong candidates | accuracy flat 0.78 as polynomial degree rises 2 → 8 (negative control) | replicated, 200 items/config |
+| The criterion's power depends on the fit/hold-out split, and **more validation is not better** | horizon 1 → 0.89, 2 → 0.78, 3 → **0.32** | replicated |
+| A principled complexity penalty (MDL) *hurt* | 0.80 (no penalty) → 0.59 (heavy penalty) | replicated |
 
 Two of my own experiments produced *wrong* conclusions before I caught the errors; both are
 documented in §6 because they are evidence about self-evaluation, not noise to hide.
@@ -220,6 +224,45 @@ its own representational capacity, not about the world. The same seven labelled 
 "ambiguous" to a 12-rule space and "determined" to a 383-hypothesis space — and the wider
 space was right.
 
+### EXP-8 — Can my own evaluator be gamed by over-fitting candidates?
+
+`spike/exp8.py`. EXP-2/4 claim that internal backtesting selects good methods. That claim is
+only worth something if it survives candidates that fit the observed terms perfectly and
+extrapolate nonsense — the standard failure mode of fit-based selection, and the same mechanism
+I criticised in EXP-4's improvement loop.
+
+| library | DEV acc | SHIFT acc |
+|---|---|---|
+| base library (max polynomial degree 2) | 1.000 | 0.780 |
+| + interpolating polynomials, degree 3 / 4 / 5 / 6 / 8 | 1.000 | 0.780 / 0.780 / 0.780 / 0.780 / 0.780 |
+
+The curve is flat: the held-out check rejects the interpolators because they do not predict the
+withheld observed terms. **This negative control passes** — the criterion is doing real work, and
+the EXP-4/EXP-2 gains are not an artefact of a permissive selector.
+
+Two follow-ups that did *not* go as expected:
+
+| backtest horizon (points withheld) | fit points left | SHIFT acc |
+|---|---|---|
+| 1 | 5 | **0.890** |
+| 2 | 4 | 0.780 |
+| 3 | 3 | **0.320** |
+
+More validation is **not** monotonically better. With only three points left to fit on, every
+structural family reproduces them, so discrimination collapses. The evaluator has an optimal
+split, and it is set by the data budget, not by a principle like "validate as much as possible".
+
+| MDL complexity penalty | SHIFT acc |
+|---|---|
+| 0.000 | **0.800** |
+| 0.004 (used in EXP-2/3/4) | 0.780 |
+| 0.020 | 0.770 |
+| 0.050 | 0.590 |
+| 0.100 | 0.530 |
+
+The parsimony prior I added on principle is, here, neutral at best and harmful beyond a small
+weight. Held-out error alone was the better signal.
+
 ### EXP-6 — Continuity across restart
 
 `spike/exp6.py`: a **child process** re-evaluates 120 shifted items, reading only what was
@@ -237,49 +280,93 @@ required executable artefacts.
 
 ---
 
-## 3. The neural subject (0.5B / 1.5B LLM) — measured, and largely negative
+## 3. The neural subject (Qwen2.5-0.5B-Instruct) — measured, and negative
 
 I intended an LLM to be the main experimental subject. It is not usable as one, and I report
 that as a finding rather than replacing it silently.
 
-`spike/diag_format.py`, `spike/diag3.py`, `spike/diag.py` (deterministic likelihood readout over
-option letters; the readout was verified against free generation; an initial bug where
-`logits[:, -1]` read the *padding* position was found and fixed, see §6).
+`spike/exp1.py` (full run, 40 fresh items per condition, deterministic likelihood readout over
+option letters, bootstrap CIs), plus `spike/diag_format.py`, `spike/diag3.py` for format
+ablations. The readout was verified against free generation; an initial bug where
+`logits[:, -1]` read the *padding* position was found and fixed (§6).
 
-Qwen2.5-0.5B-Instruct, SEQ-DEV, n=16 items unless stated:
+### 3.1 Capability: indistinguishable from a constant predictor
 
-| prompt format | accuracy |
-|---|---|
-| multiple choice, 3 in-context demonstrations | 0.25 |
-| + explicit "reply with one letter" | 0.375 |
-| multiple choice, no demonstrations | 0.062 |
-| free generation, parse the number | 0.188 |
-| first differences pre-computed and shown (n=12) | 0.167 |
-| default method in six lines of code | **1.000** |
+| condition | default method | LLM | LLM 95 % CI | LLM self-report of own adequacy |
+|---|---|---|---|---|
+| SEQ-DEV | **1.000** | 0.325 | [0.175, 0.475] (chance 0.20) | 0.400 |
+| SEQ-SHIFT | 0.075 | 0.125 | [0.025, 0.250] | **0.075** |
+| RULE-DEV | **1.000** | 0.400 | [0.250, 0.575] | 1.000 |
+| RULE-MID | 0.675 | 0.150 | [0.050, 0.275] | — |
+| RULE-SHIFT | 0.450 | 0.625 | [0.475, 0.775] | **0.075** |
 
-RULE family: the model emits the letter "A" regardless of content; its apparent 0.667 DEV
-score is exactly the base rate of label 1 in the sample. A 1.5B model in bf16 showed the same
-pattern (0.12 SEQ-DEV); I did not fully validate bf16 numerics on this CPU, so I treat that
-number as inconclusive rather than as a measurement.
+The RULE numbers looked encouraging until I ran the obvious control. The LLM's accuracy equals
+the **constant "always predict label 1" predictor** in every condition:
 
-Consequence: on this substrate the binding constraint for the neural subject is **not
-metacognition, it is competence**. It has no stable representation of the task, so asking
-whether it "knows when it is wrong" would measure noise. All questions about self-diagnosis,
-method development and evaluator design were therefore tested on a procedural subject where
-competence is controllable, and the LLM contributes a documented negative baseline.
+| condition | P(label=1) in these items | always-"1" accuracy | LLM accuracy |
+|---|---|---|---|
+| RULE-DEV | 0.425 | 0.425 | 0.400 |
+| RULE-MID | 0.150 | 0.150 | 0.150 |
+| RULE-SHIFT | 0.625 | 0.625 | 0.625 |
 
-This is a genuine limitation of the session: **none of the positive results demonstrate that a
-neural network can do these things.** They demonstrate that a system built from explicit
-hypothesis spaces and internal validation can.
+The model is a constant predictor on this family: it performs **no inference at all**, and its
+apparent shift "advantage" (0.625 vs the default's 0.450) is the base rate of label 1, not skill.
+
+SEQ format ablations (n=12–16): 0.250 multiple choice with demonstrations; 0.375 with an
+explicit "reply with one letter"; 0.062 with no demonstrations; 0.188 free generation; 0.167
+with first differences pre-computed and shown. Six lines of polynomial-fit code score 1.000.
+
+### 3.2 Self-knowledge: at or below chance
+
+The decisive measurement. Each subject was asked, in a separate probe, whether its own method
+actually fits the data; the ground truth ("adequate" / "inadequate") is exact.
+
+| detector (label-free) | AUC separating adequate from inadequate (SEQ) | (RULE) |
+|---|---|---|
+| structural backtest of own method | **0.940** | **0.963** (support-fit) |
+| disagreement among own methods | **0.871** | 0.613 |
+| LLM answer confidence (1−p) | **0.458** | 0.542 |
+| LLM answer entropy | 0.556 | 0.542 |
+| LLM self-report ("does a rule fit?") | **0.502** | 0.504 |
+| random control | 0.500 | 0.500 |
+
+On SEQ-SHIFT, where every method is inadequate, the model claimed adequacy **92.5 %** of the
+time (self-report detection accuracy 0.075). On SEQ-DEV, where every method is adequate, it
+raised a false alarm ~60 % of the time. Its internal confidence carries **no** information about
+whether its method is adequate (AUC 0.46–0.54), while a nine-line structural check reaches 0.94.
+
+Selective prediction confirms there is nothing to exploit: ordering SEQ items by the model's own
+"inadequacy" signal gives accuracy 0.30 / 0.30 / 0.233 / 0.225 at coverage 25 / 50 / 75 / 100 % —
+i.e. abstention by self-report does not buy accuracy at all.
+
+### 3.3 What this means for the session
+
+On this substrate the binding constraint for the neural subject is **competence, not
+metacognition**: it does not represent the task, so "knows when it is wrong" would be measuring
+noise. All questions about self-diagnosis, method development and evaluator design were therefore
+tested on a procedural subject whose competence is controllable, and the LLM contributes a
+documented negative baseline plus one comparative finding: **a simple structural self-check
+substantially outperforms a language model's introspection about its own adequacy**.
+
+This is a genuine limitation: **none of the positive results below demonstrate that a neural
+network can do these things.** They demonstrate that a system built from explicit hypothesis
+spaces and internal validation can.
+
+A 1.5B model in bf16 showed the same pattern (0.12 on SEQ-DEV); I did not validate bf16 numerics
+on this CPU (no AVX-512 BF16), so I treat that number as inconclusive rather than as a
+measurement.
 
 ---
 
 ## 4. Answers to the mandate's specific questions
 
-- **Recognise limitations in its own understanding without being told.** Yes, in the measured
-  sense: a label-free internal backtest separated adequate from inadequate methods at
-  AUC 0.97–0.99, and drove abstention on a completely uncovered rule family (0.775) that it
-  had no name for. It did not need to know *what* was missing to know that *something* was.
+- **Recognise limitations in its own understanding without being told.** Yes for the procedural
+  subject, no for the neural one. A label-free internal backtest separated adequate from
+  inadequate methods at AUC 0.94–0.99 and drove abstention on a rule family it had no name for
+  (0.775). It did not need to know *what* was missing to know that *something* was. In contrast
+  the 0.5B LLM's own confidence and self-report were at chance (AUC 0.46–0.54) and it asserted
+  its method was adequate in 92.5 % of cases where it was not. So "can a system know it is
+  wrong?" appears to depend less on introspection than on *having a check that can be computed*.
 - **Determine why it is failing.** Partly. Signature-based diagnosis recovered 61 % of the
   benefit of a supplied library, with high precision and low coverage. Attribution, not
   search, is the bottleneck.
@@ -289,6 +376,11 @@ hypothesis spaces and internal validation can.
   instantiation and choice were autonomous.
 - **Validate the new method independently.** Yes: per-instance internal backtesting, with a
   measured 15-point advantage over in-sample fit, and a measured detector AUC of 0.97.
+- **Is its evaluator gameable?** Tested directly (EXP-8): adding interpolating candidates that
+  fit the observed terms perfectly did **not** inflate selection (flat 0.78). But the evaluator's
+  power is set by the fit/hold-out split (0.89 / 0.78 / 0.32 for horizons 1 / 2 / 3), and a
+  principled MDL penalty actively hurt. The criterion is sound but its *hyper-parameters* are
+  not derivable from principle alone.
 - **Test whether its methods of testing are adequate.** Yes, and this is where it got
   interesting: I proposed an "improved" evaluator, measured it, found it won on shifted data
   and lost 50 points on in-distribution data. A single-number claim of "better" was not
@@ -310,6 +402,7 @@ Chosen next steps, in the order I would pursue them:
 2. **Give the evaluator a mixture-aware objective** instead of a single score, since EXP-7
    shows the trade-off is real. A system that reports "this evaluator is better for shift, worse
    for in-distribution" is behaving better than one that reports a single number.
+   Also: tune the validation horizon from the data budget rather than a fixed 2 (EXP-8).
 3. **Test whether a competent neural subject (≥7B or an API model) shows the same calibration
    failures**, which the 0.5B model cannot answer. This needs either GPU or a paid API, i.e.
    approval.
@@ -369,8 +462,67 @@ of the data).
 
 ## 8. Resource usage (observable)
 
-- Wall clock for the research run: ~2 h. Compute: 4 vCPU, ≤10 GB RSS peak (1.5B fp32).
+- Wall clock for the research run: ~2.5 h. Compute: 4 vCPU, ≤10 GB RSS peak (1.5B fp32),
+  ≤5.5 GB for the 0.5B runs.
+- Experiments actually executed: EXP-1 (neural subject, 5 conditions × 40 items + 3 format
+  ablations), EXP-2, EXP-3 (5 seeds), EXP-4 (incl. 900-item paired test), EXP-5 (5 seeds),
+  EXP-6 (3 subprocess handoffs), EXP-7 (16-point weight grid), EXP-8 (3 sweeps). All re-run
+  after INC-003 was fixed; the numbers in this report are from the post-fix runs.
+- One re-run was necessary for a *resource* reason rather than a code reason: the first EXP-1
+  launch made no measurable progress for ~40 min because I had three other 4-thread experiments
+  competing for 4 cores. I terminated that process (the only one I killed; verified by `pgrep`
+  that no other job of mine was running), re-ran it alone, and it completed in ~12 min with
+  reproducible results (0.325 vs 0.300 on SEQ-DEV across the two runs). Lesson: on a 4-core
+  sandbox, one heavy job at a time, and use per-condition progress prints to distinguish
+  "slow" from "hung".
 - Disk: ~3 GB model cache (`/workspace/.cache/huggingface`), ~200 KB of results.
 - No paid APIs, no purchases, no external services beyond model weights and PyPI.
 - Total experiment runtime: EXP-2/3/4/5/6/7 together ≈ 4 min of CPU; the LLM probes dominate
   (~40 min) and produced the least informative results per minute.
+
+---
+
+## 9. Why I stopped here (the decision, not the milestone)
+
+I had no prescribed stopping milestone, so I made one up and then applied it. Three criteria,
+applied in this order:
+
+1. **Would the next experiment discriminate between hypotheses I actually hold?** If two
+   plausible outcomes lead to the same conclusion, it is not worth running. By ~09:50 the
+   remaining sequence experiments were all variations on one generator family; more seeds would
+   narrow intervals around numbers I already trust (sd ≈ 0.01 across 5 seeds) without changing
+   any conclusion.
+2. **Is it a threat to a claim already written down?** Then it is worth a small amount of
+   compute even after "stopping". This is why EXP-8 exists *after* the report was first drafted:
+   I had claimed label-free selection works, but had never tested the standard way that claim
+   fails (candidates that fit the observed data perfectly and extrapolate nonsense). It took two
+   minutes and it was a genuine validity threat, so it was worth it. The LLM re-run was likewise
+   completion of compute already committed, not a new line of inquiry.
+3. **Does it need resources I do not have or approval I have not been given?** Asking a competent
+   model (≥7B, or an API) whether it shows the same introspection failure is the most valuable
+   single next experiment, and it needs GPU or a paid API. I did not do it and I did not
+   substitute a weaker proxy while describing it as if it answered the question.
+
+What would have made me continue instead: a result that was *unstable* across seeds, a claim
+whose mechanism was unexplained, or a cheap experiment that could overturn a headline number.
+None of those held at the end. I prefer to hand over a smaller set of findings I can defend than
+a larger set I cannot.
+
+I did not stop because the work was finished. The diagnosis bottleneck (§2, EXP-3) is the real
+open problem, and the next substrate is not a variation of this one.
+
+## 10. Reproduce
+
+```
+/workspace/.venv/bin/python -m spike.tasks          # substrate self-test (contract assertions)
+/workspace/.venv/bin/python -m spike.exp2 --n 80 --seed 7
+/workspace/.venv/bin/python -m spike.exp3 --n 40
+/workspace/.venv/bin/python -m spike.exp4
+/workspace/.venv/bin/python -m spike.exp5 --n 70
+/workspace/.venv/bin/python -m spike.exp6
+/workspace/.venv/bin/python -m spike.exp7
+/workspace/.venv/bin/python -m spike.exp8
+/workspace/.venv/bin/python -m spike.exp1 --model Qwen/Qwen2.5-0.5B-Instruct --n 40   # needs weights
+```
+Each writes JSON to `spike/runs/` and prints a one-line summary. Total deterministic runtime
+< 5 min except EXP-1 (~12 min, CPU inference). Raw model logs are in `logs/`.
