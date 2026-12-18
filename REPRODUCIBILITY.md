@@ -108,12 +108,12 @@ result (accuracy near the constant-predictor base rate; confidence/self-report a
 necessarily identical numbers, because inference is not guaranteed bit-identical across
 hardware or library versions.
 
-### Known portability limitation: EXP-6
+### EXP-6 portability
 
-`spike/exp6.py` launches its child process with a hard-coded `cwd="/workspace/project"`. To run
-EXP-6 elsewhere, either place the repository at `/workspace/project` or change that constant to
-the repository root. The committed result was produced with that path; the re-run above used the
-same path for the child and still matched. This is a code-portability issue, not a result issue.
+EXP-6 previously launched its child process with a hard-coded `cwd="/workspace/project"`, so it
+failed outside that path. It now resolves the repository root from `__file__` and passes it to
+the child through `OF_ROOT`. A clean checkout at an arbitrary path reproduced the committed
+`spike/runs/exp6.json` byte-for-byte on 2026-12-18.
 
 ## 4. Determinism
 
