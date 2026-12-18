@@ -55,8 +55,8 @@ develop new methods, validate them without labels, and improve. Started from an 
   `spike/runs/` on exit. It passed on 2026-11-29.
 - EXP-1 is not reproducible without weights. It is a 0.5B negative baseline, not evidence about
   capable models.
-- `spike/exp6.py` hard-codes `cwd="/workspace/project"` for its child process. Run the repo at
-  that path, or patch the constant, if reproducing EXP-6 elsewhere.
+- `spike/exp6.py` resolves the repository root from `__file__` and passes it to its child as
+  `OF_ROOT`; EXP-6 reproduces in a checkout at any path.
 - `archive/v1.0-independent-research/` is a **separate** earlier programme (Assignment v1.0,
   8 commits, own substrate). Do not merge its claims with this repository's claims.
 - Raw conversation transcripts contain credentials and are deliberately not committed. See

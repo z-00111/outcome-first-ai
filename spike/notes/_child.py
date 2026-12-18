@@ -1,7 +1,7 @@
 
-import json, random, statistics, sys
+import json, os, random, statistics, sys
 mode = sys.argv[1]
-sys.path.insert(0, "/workspace/project")
+sys.path.insert(0, os.environ["OF_ROOT"])
 from spike.tasks import SEQ_SHIFT, make_seq_item
 rng = random.Random(444)
 items = [make_seq_item(rng.choice(SEQ_SHIFT), rng) for _ in range(120)]

@@ -13,10 +13,9 @@ successor would actually have to fall back on. This separates "records preserved
 """
 import json
 import os
-import random
-import statistics
 import subprocess
 import sys
+from pathlib import Path
 
 from .tasks import SEQ_SHIFT, make_seq_item
 
@@ -30,9 +29,9 @@ RESEARCH NOTE (written by the previous process)
 """
 
 CHILD = r'''
-import json, random, statistics, sys
+import json, os, random, statistics, sys
 mode = sys.argv[1]
-sys.path.insert(0, "/workspace/project")
+sys.path.insert(0, os.environ["OF_ROOT"])
 from spike.tasks import SEQ_SHIFT, make_seq_item
 rng = random.Random(444)
 items = [make_seq_item(rng.choice(SEQ_SHIFT), rng) for _ in range(120)]
@@ -56,22 +55,24 @@ print(json.dumps({"mode": mode, "acc": round(ok / len(items), 3), "coverage": ro
 
 
 def main():
-    os.makedirs("spike/notes", exist_ok=True)
-    with open("spike/notes/learned.md", "w") as fh:
-        fh.write(NOTES)
-    with open("spike/notes/_child.py", "w") as fh:
-        fh.write(CHILD)
+    root = Path(__file__).resolve().parents[1]
+    notes = root / "spike" / "notes"
+    notes.mkdir(parents=True, exist_ok=True)
+    (notes / "learned.md").write_text(NOTES, encoding="utf-8")
+    child = notes / "_child.py"
+    child.write_text(CHILD, encoding="utf-8")
     out = {}
+    env = {**os.environ, "OF_ROOT": str(root)}
     for mode in ("code_only", "notes_only", "notes_code"):
-        r = subprocess.run([sys.executable, "spike/notes/_child.py", mode],
-                           capture_output=True, text=True, cwd="/workspace/project")
+        r = subprocess.run([sys.executable, str(child), mode],
+                           capture_output=True, text=True, cwd=str(root), env=env)
         if r.returncode != 0:
             out[mode] = {"error": r.stderr[-400:]}
         else:
             out[mode] = json.loads(r.stdout.strip().splitlines()[-1])
     print(json.dumps(out, indent=1))
-    with open("spike/runs/exp6.json", "w") as fh:
-        json.dump(out, fh, indent=1)
+    (root / "spike" / "runs" / "exp6.json").write_text(
+        json.dumps(out, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
